@@ -5,266 +5,210 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Betreuerentlastung – Backoffice-Service für Berufsbetreuer</title>
-<meta name="description" content="Backoffice für rechtliche Berufsbetreuer: Rechnungslegung, Jahresbericht, Anträge, Anschreiben und Stammblätter – Unterlagen einfach per Handy-Foto. Von einem Berufsbetreuer für Berufsbetreuer.">
+<meta name="description" content="Backoffice für rechtliche Berufsbetreuer: Rechnungslegung, Jahresbericht, Anträge und Anschreiben als prüffertige Entwürfe – Unterlagen per Handy-Foto. Von einem Berufsbetreuer für Berufsbetreuer. Erste Woche kostenlos.">
 <style>
-:root{--blue:#0a4db0;--blue-dark:#062f73;--blue-light:#2e7ae0;--orange:#c2410c;--orange-dark:#9a3412;--bg:#f1f5fa;--ink:#10192b;--muted:#4a5568;--card:#fff;--line:#dbe4f0}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:var(--blue)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{background:var(--blue);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
-.logo span{color:#fdba74}
-nav{display:flex;gap:18px;align-items:center}
-nav a{color:#dbeafe;text-decoration:none;font-size:.95rem}
-nav a:hover{color:#fff}
-.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;border:0;cursor:pointer;font-size:1rem}
-.btn:hover{background:var(--orange-dark)}
-.btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
-.hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,var(--blue-light) 120%);color:#fff;padding:70px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.kicker{color:#fdba74;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-.hero h1{font-size:2.6rem;line-height:1.15;margin:12px 0 18px}
-.hero p{color:#dbeafe;font-size:1.08rem;max-width:560px}
-.hero ul{list-style:none;padding:0;margin:22px 0 0}
-.hero li{margin:6px 0;color:#e0ecff}
-.hero li::before{content:"✓";color:#fdba74;font-weight:800;margin-right:10px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.card{background:var(--card);color:var(--ink);border-radius:14px;padding:26px;box-shadow:0 10px 30px rgba(6,47,115,.25)}
-.card h3{margin:0 0 6px;color:var(--blue)}
-.hero .card p{color:var(--ink);font-size:1rem}
-.hero .card .note{color:#55607a}
-.price{font-size:2rem;font-weight:800;color:var(--orange)}
-section{padding:64px 0}
-h2{color:var(--blue);font-size:1.9rem;margin:0 0 10px}
-.lead{color:var(--muted);max-width:720px;margin:0 0 30px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.box h3{margin:0 0 8px;font-size:1.1rem}
-.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:#e8f0fb;color:var(--blue-dark)}
-td.p{font-weight:700;color:var(--orange);white-space:nowrap}
-.about{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:center}
-.about .badge{background:var(--blue);color:#fff;border-radius:14px;padding:28px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}
-summary{font-weight:700;cursor:pointer}
-.contact{background:var(--blue-dark);color:#fff}
-.contact h2{color:#fff}
-.contact .lead{color:#c7d6ee}
-form{display:grid;gap:12px;max-width:620px}
-.grid2{grid-template-columns:repeat(2,1fr)}
-.calc{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 16px rgba(6,47,115,.08);display:grid;gap:18px}
-.calc label{display:grid;gap:8px;font-weight:600}
-.calc input[type=range]{padding:0;accent-color:var(--orange)}
-.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.calc-out div{background:var(--bg);border-radius:10px;padding:16px;text-align:center}
-.calc-out span{display:block;font-size:2rem;font-weight:800;color:var(--blue)}
-.calc-out small{color:#334}
-@media(max-width:860px){.calc-out{grid-template-columns:1fr}table{font-size:.9rem}}
-input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #9fb4d6;font:inherit}
-footer{background:#041f4d;color:#d7ded9;padding:26px 0;font-size:.9rem}
-footer a{color:#d7ded9}
-.note{font-size:.85rem;color:var(--muted)}
-@media(max-width:860px){.hero .wrap,.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero h1{font-size:2rem}}
+:root{--blue:#0a4db0;--blue-dark:#062f73;--blue-light:#2e7ae0;--orange:#c2410c;--orange-dark:#9a3412;--peach:#fdba74;--bg:#f4f7fb;--ink:#10192b;--muted:#4a5568;--line:#dfe7f2;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+a{color:var(--blue)}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:rgba(6,47,115,.97);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}.logo span{color:var(--peach)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#dbeafe;text-decoration:none;font-size:.95rem}nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{background:var(--orange-dark);transform:translateY(-1px)}.btn.sm{padding:8px 14px;font-size:.92rem}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55)}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.line{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.line:hover{background:#eef4fd}
+.hero{background:radial-gradient(1200px 500px at 85% 10%,#2e7ae0 0%,transparent 60%),linear-gradient(150deg,#041f4d 0%,var(--blue-dark) 45%,var(--blue) 100%);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+.kicker{color:var(--peach);font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.hero h1{font-size:2.55rem;line-height:1.13;margin:12px 0 16px;letter-spacing:-.015em}.hero h1 em{font-style:normal;color:var(--peach)}
+.hero p.sub{color:#dbeafe;font-size:1.1rem;margin:0 0 22px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.9rem;color:#cfe0ff}.trust span::before{content:"✓ ";color:var(--peach);font-weight:800}
+.video{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.video-cap{font-size:.85rem;color:#cfe0ff;margin-top:10px;text-align:center}
+.blick{margin-top:-30px;position:relative;z-index:2}
+.blick .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;box-shadow:0 10px 30px rgba(6,47,115,.08)}
+.tile b{display:block;font-size:1.45rem;color:var(--blue);line-height:1.2}.tile span{font-size:.92rem;color:var(--muted)}
+.tile.hot{background:var(--orange);border-color:var(--orange)}.tile.hot b,.tile.hot span{color:#fff}
+section{padding:64px 0}section.alt{background:var(--bg)}
+h2{color:var(--blue-dark);font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:700px;margin:0 0 28px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .ic{font-size:1.6rem;line-height:1;display:inline-flex;width:46px;height:46px;border-radius:12px;background:#eaf1fc;align-items:center;justify-content:center;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--ink)}.card p{margin:0;font-size:.94rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:6px 0 6px;font-size:1.08rem}.step p{margin:0;color:var(--muted);font-size:.95rem}
+.prices{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;align-items:stretch}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.pcard.top{border:2.5px solid var(--orange);box-shadow:0 14px 34px rgba(194,65,12,.14)}
+.pcard .tag{align-self:flex-start;background:var(--orange);color:#fff;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.pcard h3{margin:10px 0 2px}.amount{font-size:2.3rem;font-weight:800;color:var(--blue);line-height:1.1}.amount small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.pcard ul{margin:12px 0 16px;padding-left:0;list-style:none;font-size:.94rem}.pcard li{padding:4px 0 4px 22px;position:relative}.pcard li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+.pcard .btn{margin-top:auto;text-align:center}
+.ribbon{margin-top:18px;background:linear-gradient(90deg,#fff7ed,#ffedd5);border:1.5px solid #fdba74;border-radius:var(--r);padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ribbon b{color:var(--orange-dark)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef4fd;color:var(--blue-dark)}td.p{font-weight:700;color:var(--orange);white-space:nowrap}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:12px}
+.calc label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.calc input[type=range]{width:100%;accent-color:var(--orange)}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.calc-out div{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.calc-out span{display:block;font-size:1.5rem;font-weight:800;color:var(--blue)}.calc-out small{font-size:.8rem;color:var(--muted)}
+.trustgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.about{background:var(--blue-dark);color:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.8rem;color:#fff}
+.about h3{margin:0 0 6px;font-size:1.25rem}.about p{color:#dbeafe;margin:0 0 10px;font-size:.96rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 11px;font-size:.84rem}
+.check{list-style:none;padding:0;margin:0}.check li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid var(--line)}.check li:last-child{border:0}
+.check li::before{content:"🔒";position:absolute;left:0;top:8px}
+.contact{background:linear-gradient(150deg,#041f4d,var(--blue-dark));color:#fff}.contact h2{color:#fff}.contact .lead{color:#c7d6ee}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+.side{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:22px}.side a{color:var(--peach)}.side p{margin:6px 0}
+form{display:grid;gap:12px}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #9fb4d6;font:inherit}
+footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{color:#cfd8e6}
+.note{font-size:.86rem;color:var(--muted)}
+@media(max-width:900px){.hero .wrap,.trustgrid,.contact .wrap,.calc{grid-template-columns:1fr}.blick .grid4,.grid{grid-template-columns:1fr 1fr}.grid3,.steps,.prices{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero h1{font-size:2rem}.blick{margin-top:20px}}
+@media(max-width:520px){.blick .grid4,.grid,.grid2{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="vorschau-banner" style="background:#fff7ed;border-bottom:2px solid #c2410c;color:#7c2d12;padding:9px 16px;text-align:center;font-size:.92rem;line-height:1.4"><strong>Vorschau – Angebot im Aufbau.</strong> Der Starttermin steht noch nicht fest. Alle Angaben und Preise unter Vorbehalt.</div>
 <header><div class="wrap">
 <a class="logo" href="#">betreuer<span>entlastung</span>.de</a>
-<nav><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#rechner">Rechner</a><a href="#schnell">So geht's</a><a href="#datenschutz">Datenschutz</a><a href="#ueber">Über mich</a><a href="#fragen">Fragen</a><a href="vorlagen.html">Gratis-Vorlagen</a><a class="btn" href="#kontakt">Anfrage stellen</a></nav>
+<nav><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="ausprobieren.html">Ausprobieren</a><a href="vorlagen.html">Gratis-Vorlagen</a><a href="#fragen">Fragen</a><a class="btn sm" href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
 <div>
 <div class="kicker">Für rechtliche Berufsbetreuer · bundesweit · komplett digital</div>
-<h1>Ihr komplettes Backoffice – vorbereitet von einem Kollegen.</h1>
-<p>Sie schicken uns Kontoauszüge und Unterlagen, wir bereiten alles so weit vor, wie es nur geht: Rechnungslegung, Berichte, Anträge, Anschreiben an Kassen, Rentenversicherung und Ämter, Stammblätter. Sie beauftragen, was Sie brauchen, prüfen, unterschreiben und reichen ein – ohne Einarbeitung, ohne Lohnkosten, ohne Urlaubsvertretung.</p>
-<ul>
-<li>Von einem aktiven Berufsbetreuer, der die Abläufe am Betreuungsgericht kennt</li>
-<li>Fester Monatspreis je Akte – Unterlagen einfach per Handy-Foto oder E-Mail</li>
-<li>Vertrag zur Auftragsverarbeitung (DSGVO) inklusive</li>
-</ul>
-<div class="cta"><a class="btn" href="#kontakt">Testauftrag anfragen</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
+<h1>Sie kümmern sich um Menschen.<br><em>Wir um den Schreibkram.</em></h1>
+<p class="sub">Rechnungslegung, Jahresbericht, Anträge und Anschreiben – prüffertig vorbereitet von einem Berufsbetreuer. Unterlagen per Handy-Foto schicken, Entwurf zurückbekommen, prüfen, unterschreiben.</p>
+<div class="cta"><a class="btn" href="ausprobieren.html">Kostenlos ausprobieren</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
+<div class="trust"><span>von einem aktiven Berufsbetreuer</span><span>AV-Vertrag &amp; § 203 StGB</span><span>Daten in der EU</span></div>
 </div>
-<div class="card">
-<h3>Zum Kennenlernen</h3>
-<p>Ihr erster Monat im Abo Rundum zum halben Preis.</p>
-<div class="price">14,50 €</div>
-<p class="note">je Akte im ersten Monat statt 29 €</p>
-<a class="btn" style="width:100%;text-align:center" href="#kontakt">Jetzt testen</a>
+<div>
+<div class="video"><video controls preload="metadata" playsinline poster="video/erklaervideo-poster.jpg"><source src="video/erklaervideo.mp4" type="video/mp4">Ihr Browser kann das Video nicht abspielen.</video></div>
+<div class="video-cap">In 60 Sekunden erklärt: So gibt Ihnen Betreuerentlastung Zeit für Ihre Betreuten zurück.</div>
 </div>
 </div></section>
+
+<div class="blick"><div class="wrap"><div class="grid4">
+<div class="tile"><b>ab 6 €</b><span>je Akte im Monat – Rundum-Abo 29 €</span></div>
+<div class="tile hot"><b>1. Woche gratis</b><span>alle Aufträge zu Ihrem ersten Betreuten</span></div>
+<div class="tile"><b>1–5 Werktage</b><span>vom Auftrag bis zum fertigen Entwurf</span></div>
+<div class="tile"><b>0 Einarbeitung</b><span>kein Urlaubs- und Krankheitsausfall</span></div>
+</div></div></div>
 
 <section id="leistungen"><div class="wrap">
-<h2>Leistungen</h2>
-<p class="lead">Wir übernehmen die Schreibarbeit, die durch Ihre Pauschale ohnehin abgegolten ist – damit Ihnen mehr Zeit für Ihre Betreuten und neue Fälle bleibt.</p>
+<h2>Was ich für Sie vorbereite</h2>
+<p class="lead">Die Schreibarbeit, die durch Ihre Pauschale ohnehin abgegolten ist – als Entwurf zum Prüfen und Unterschreiben. Nur was Sie beauftragen.</p>
 <div class="grid">
-<div class="box"><h3>Rechnungslegung</h3><p>Jährliche Rechnungslegung nach § 1865 BGB mit Einnahmen, Ausgaben, Vermögensentwicklung und Belegverzeichnis – direkt aus Ihren Kontoauszügen.</p></div>
-<div class="box"><h3>Vermögensverzeichnis</h3><p>Anfangsverzeichnis bei neuer Betreuung, sauber gegliedert nach Konten, Forderungen, Verbindlichkeiten und Sachwerten.</p></div>
-<div class="box"><h3>Jahresbericht</h3><p>Entwurf des Jahresberichts nach § 1863 BGB auf Basis Ihrer Stichpunkte und der Akte.</p></div>
-<div class="box"><h3>Anträge</h3><p>Weiterbewilligung Grundsicherung und Bürgergeld, Hilfe zur Pflege, Rundfunkbeitragsbefreiung und ähnliche Standardanträge – ausgefüllt zur Unterschrift.</p></div>
-<div class="box"><h3>Vergütungsanträge</h3><p>Vergütungsanträge nach VBVG mit korrekter Fallpauschale – auf Ihren Auftrag.</p></div>
-<div class="box"><h3>Schreiben & Anforderungen</h3><p>Anschreiben an Krankenkasse, Rentenversicherung, Heim, Bank oder Amt – Nachweise anfordern, Änderungen mitteilen, Widersprüche vorbereiten. Unterschriftsreif.</p></div>
-<div class="box"><h3>Stammblatt je Akte</h3><p>Alle Kontaktdaten, Ansprechpartner, Kennnummern und Bescheid-Laufzeiten auf einer Seite – immer aktuell.</p></div>
-<div class="box"><h3>Neue Betreuung starten</h3><p>Bestellungsanzeigen an alle beteiligten Stellen, Anfangsbericht und Vermögensverzeichnis – vom Beschluss bis zur fertigen Akte.</p></div>
-<div class="box"><h3>Energiekosten-Check</h3><p>Auf Wunsch prüfen wir bei der Rechnungslegung gleich die Strom- und Gasverträge Ihrer Betreuten und schlagen günstigere Tarife vor – zur Entscheidung durch Sie. Für Sie kostenlos.</p></div>
+<div class="card"><div class="ic">📊</div><h3>Rechnungslegung</h3><p>nach § 1865 BGB mit Belegverzeichnis – direkt aus den Kontoauszügen.</p></div>
+<div class="card"><div class="ic">📝</div><h3>Jahresbericht</h3><p>nach § 1863 BGB aus Ihren Stichpunkten und der Akte.</p></div>
+<div class="card"><div class="ic">📋</div><h3>Vermögensverzeichnis</h3><p>und Anfangsbericht bei neuer Betreuung.</p></div>
+<div class="card"><div class="ic">🏛️</div><h3>Anträge</h3><p>Weiterbewilligung, Grundsicherung, Wohngeld, Hilfe zur Pflege, Rundfunkbeitrag.</p></div>
+<div class="card"><div class="ic">✉️</div><h3>Anschreiben</h3><p>an Kasse, Rentenversicherung, Heim, Bank und Ämter – unterschriftsreif.</p></div>
+<div class="card"><div class="ic">💶</div><h3>Vergütungsanträge</h3><p>nach VBVG mit der richtigen Fallpauschale.</p></div>
+<div class="card"><div class="ic">🗂️</div><h3>Stammblatt je Akte</h3><p>alle Kontakte, Kennnummern und Laufzeiten auf einer Seite.</p></div>
+<div class="card"><div class="ic">📠</div><h3>Fax- und Briefversand</h3><p>Fristversand per Fax mit Sendebericht, Briefe über Simplefax.</p></div>
 </div>
 </div></section>
 
-<section id="ablauf" style="background:#e8f0fb"><div class="wrap">
-<h2>So funktioniert es</h2>
-<p class="lead">Alles läuft digital und telefonisch – keine Termine, keine Fahrten.</p>
-<div class="grid">
-<div class="box"><div class="num">1</div><h3>Unterlagen hochladen</h3><p>Briefe mit dem Handy abfotografieren, Mails an eingang@betreuerentlastung.de weiterleiten, Kontoauszüge hochladen – über den Upload-Link, ohne App.</p></div>
-<div class="box"><div class="num">2</div><h3>Entwurf erhalten</h3><p>Innerhalb weniger Werktage bekommen Sie den fertigen Entwurf als Word- und PDF-Datei zurück.</p></div>
-<div class="box"><div class="num">3</div><h3>Prüfen & einreichen</h3><p>Sie prüfen, unterschreiben und reichen selbst beim Betreuungsgericht oder Amt ein. Die Verantwortung bleibt bei Ihnen.</p></div>
+<section id="ablauf" class="alt"><div class="wrap">
+<h2>So einfach geht's</h2>
+<p class="lead">Keine Termine, keine Fahrten, kein Postweg.</p>
+<div class="steps">
+<div class="step"><h3>Unterlagen schicken</h3><p>Brief mit dem Handy fotografieren, E-Mail an <b>eingang@betreuerentlastung.de</b> weiterleiten oder Kontoauszüge hochladen – mit kurzem Auftrag.</p></div>
+<div class="step"><h3>Entwurf bekommen</h3><p>Anschreiben in 1, Anträge in 2, Rechnungslegung und Berichte in 3–5 Werktagen – als Word und PDF.</p></div>
+<div class="step"><h3>Prüfen &amp; einreichen</h3><p>Sie prüfen, unterschreiben und reichen ein. Die Zeit, die Sie sparen, gehört Ihren Betreuten.</p></div>
 </div>
+<p style="margin-top:22px"><a class="btn line" href="https://betreuungsbueroschmalkalden-my.sharepoint.com/:f:/g/personal/peter_luft_betreuungen-schmalkalden_de/IgCh8rK7lVswSYBbn_-k3X8KAX5QZIs-4hXcglCJEyxnQwc" target="_blank" rel="noopener">Unterlagen hochladen</a> <a class="btn line" href="ausprobieren.html">Erst mit Testklient üben</a></p>
+<details><summary>Papierakten, Originale und weitere Wege</summary><p>Alte Ordner digitalisiere ich zum Festpreis nach Umfang. Bitte nur Kopien oder Papiere schicken, die Sie im Original nicht mehr brauchen – alles wird nach dem Einscannen sofort datenschutzgerecht vernichtet. <a href="vorlagen.html#originale">Was Sie im Original behalten müssen</a>. Sprachmemos aus dem Hausbesuch gehen über den Upload-Link. Kunden bekommen zum Start einen eigenen, geschützten Ordner je Akte. Posteingang und Fristen überwache ich nicht – nennen Sie die Frist im Auftrag.</p></details>
 </div></section>
 
 <section id="preise"><div class="wrap">
 <h2>Preise</h2>
-<p class="lead">Sie bezahlen für eine erfahrene, schnelle Bürokraft – nur ohne Lohnnebenkosten, Einarbeitung, Urlaub und Krankheitsausfall. Abgerechnet wird pro Akte und Monat. Alle Preise sind Endpreise – als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG).</p>
-<div class="grid grid2">
-<div class="box" style="border:3px solid var(--orange)"><div class="kicker" style="color:var(--orange)">Empfehlung · Abo Rundum</div><h3>Ihr komplettes Backoffice</h3>
-<div class="price" style="color:var(--blue)">29 €<small style="font-size:1rem;font-weight:600"> je Akte / Monat</small></div>
-<p class="note">egal ob mit oder ohne Vermögenssorge · ab 10 Akten</p>
-<ul style="margin:0;padding-left:20px;line-height:1.7">
-<li>Rechnungslegung inkl. Belegverzeichnis, Jahresbericht-Entwurf</li>
-<li>Vermögensverzeichnis und Anfangsbericht bei neuen Betreuungen</li>
-<li>alle Vergütungsanträge</li>
-<li>Anträge: Weiterbewilligung, Grundsicherung, Bürgergeld, Wohngeld, Hilfe zur Pflege, Rundfunkbeitrag …</li>
-<li>Anschreiben und Anforderungen an Krankenkasse, Rentenversicherung, Heim, Bank, Vermieter, Ämter – unterschriftsreif</li>
-<li>Bestellungsanzeigen bei neuer Betreuung, Abmeldungen und Schlussbericht bei Ende</li>
-<li>Stammblatt je Akte mit allen Kontaktdaten</li>
-<li>Energiekosten-Check für Ihre Betreuten</li>
-</ul>
-<p class="note">Alles enthalten, was Sie im Einzelfall beauftragen – ohne Zusatzkosten.</p></div>
-<div class="box"><div class="kicker" style="color:var(--orange)">Abo Basis</div><h3>Nur die Pflichtaufgaben</h3>
-<div class="price" style="color:var(--blue)">14 €<small style="font-size:1rem;font-weight:600"> je Akte mit Vermögenssorge / Monat</small></div>
-<div class="price" style="color:var(--blue);font-size:1.5rem">6 €<small style="font-size:1rem;font-weight:600"> je Akte ohne Vermögenssorge / Monat</small></div>
-<p class="note">ab 10 Akten</p>
-<ul style="margin:0;padding-left:20px;line-height:1.7">
-<li>jährliche Rechnungslegung inkl. Belegverzeichnis</li>
-<li>Jahresbericht-Entwurf</li>
-<li>alle Vergütungsanträge</li>
-</ul>
-<p class="note">Anschreiben und Anträge sind hier nicht enthalten – auf Wunsch zum Einzelpreis.</p></div>
+<p class="lead">Endpreise – als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG). Abos ab 10 Akten, 12 Monate, danach monatlich kündbar.</p>
+<div class="prices">
+<div class="pcard top"><span class="tag">Empfehlung</span><h3>Abo Rundum</h3><div class="amount">29 €<small> je Akte / Monat</small></div>
+<ul><li>Rechnungslegung, Jahresbericht, Vermögensverzeichnis</li><li>alle Anträge und Anschreiben</li><li>alle Vergütungsanträge</li><li>Bestellungsanzeigen, Abmeldungen, Schlussbericht</li><li>Stammblatt je Akte</li></ul>
+<a class="btn" href="vertrag.html">Online abschließen</a></div>
+<div class="pcard"><span class="tag" style="background:var(--blue)">Pflicht</span><h3>Abo Basis</h3><div class="amount">14 €<small> mit Vermögenssorge</small></div><div class="amount" style="font-size:1.6rem">6 €<small> ohne Vermögenssorge</small></div>
+<ul><li>Rechnungslegung inkl. Belegverzeichnis</li><li>Jahresbericht-Entwurf</li><li>alle Vergütungsanträge</li></ul>
+<a class="btn line" href="vertrag.html">Online abschließen</a></div>
+<div class="pcard"><span class="tag" style="background:#475569">Ohne Abo</span><h3>Einzelauftrag</h3><div class="amount">ab 19 €<small> je Auftrag</small></div>
+<ul><li>Rechnungslegung 129 €</li><li>Rechnungslegung + Jahresbericht 169 €</li><li>Antrag 49 € · Anschreiben 19 €</li><li>Fax 2,99 € · Brief 3,99 €</li></ul>
+<a class="btn line" href="#kontakt">Anfragen</a></div>
 </div>
-<div class="box" style="margin-top:18px"><h3>Rechenbeispiel Rundum</h3>
-<p style="margin:0">40 Betreuungen × 29 € = <strong>1.160 € im Monat</strong>. Das ist etwa ein Fünftel dessen, was Sie für diese Akten an Fallpauschalen abrechnen – und weniger als eine Teilzeit-Bürokraft mit 20 Wochenstunden kostet (Lohn, Sozialabgaben, Arbeitsplatz, Urlaubs- und Krankheitsvertretung).</p>
-<p class="note">Laufzeit 12 Monate, danach monatlich kündbar. Neue oder beendete Betreuungen werden zum Folgemonat angepasst.</p></div>
-
-<h3 style="margin-top:34px">Rabatte</h3>
-<div class="grid">
-<div class="box"><h3>Mengenrabatt</h3><p>ab 40 Akten <strong>5 %</strong>, ab 60 Akten <strong>10 %</strong>.</p></div>
-<div class="box"><h3>Treuerabatt</h3><p>ab dem zweiten Vertragsjahr zusätzlich <strong>5 %</strong>.</p></div>
-<div class="box"><h3>Kollegen empfehlen</h3><p>Sie und der empfohlene Kollege erhalten je <strong>einen halben Monat gratis</strong>.</p></div>
-</div>
-<p class="note">Mengen- und Treuerabatt sind kombinierbar bis höchstens 15 %. Kennenlernmonat und Empfehlung kommen zusätzlich dazu.</p>
-<p style="margin-top:18px"><a class="btn" href="vertrag.html">Vertrag jetzt online abschließen</a></p>
-<p class="note" style="margin-top:6px">Digital unterschreiben – ohne Papier und Post.</p>
-
-<h3 style="margin-top:34px">Ohne Abo: einzelne Aufträge</h3>
-<table>
+<div class="ribbon"><div><b>Testwoche:</b> In den ersten 7 Tagen nach Vertragsbeginn sind alle Aufträge zu Ihrem ersten Betreuten kostenlos. Ohne Abo-Zwang, einmal je Kunde.</div><a class="btn sm" href="ausprobieren.html">Vorher üben</a></div>
+<p class="note" style="margin-top:12px"><b>Im Abo enthalten:</b> alle laufenden Aufgaben ab Vertragsbeginn, Rechnungslegung und Jahresbericht einmal je Akte und Berichtszeitraum, Nachbesserungen fürs Gericht inklusive. Rückstände aus der Zeit vor Vertragsbeginn berechne ich zum Einzelpreis – mit Festpreis vorab.</p>
+<details><summary>Alle Einzelpreise</summary><table>
 <tr><th>Leistung</th><th>Preis</th></tr>
-<tr><td>Rechnungslegung inkl. Belegverzeichnis (ein Konto)</td><td class="p">89 €</td></tr>
+<tr><td>Rechnungslegung inkl. Belegverzeichnis (ein Konto)</td><td class="p">129 €</td></tr>
 <tr><td>jedes weitere Konto / Depot</td><td class="p">+ 15 €</td></tr>
-<tr><td>Jahresbericht-Entwurf</td><td class="p">49 €</td></tr>
-<tr><td><strong>Paket: Rechnungslegung + Jahresbericht</strong></td><td class="p">119 €</td></tr>
-<tr><td>Vermögensverzeichnis / Anfangsbericht (neue Betreuung)</td><td class="p">89 €</td></tr>
-<tr><td>Antrag (Weiterbewilligung, Wohngeld, Hilfe zur Pflege …)</td><td class="p">39 €</td></tr>
-<tr><td>Anschreiben / Anforderung an eine Stelle</td><td class="p">15 €</td></tr>
-<tr><td>Vergütungsantrag</td><td class="p">15 €</td></tr>
+<tr><td>Jahresbericht-Entwurf</td><td class="p">69 €</td></tr>
+<tr><td><strong>Paket: Rechnungslegung + Jahresbericht</strong></td><td class="p">169 €</td></tr>
+<tr><td>Vermögensverzeichnis / Anfangsbericht (neue Betreuung)</td><td class="p">119 €</td></tr>
+<tr><td>Antrag (Weiterbewilligung, Wohngeld, Hilfe zur Pflege …)</td><td class="p">49 €</td></tr>
+<tr><td>Anschreiben / Anforderung an eine Stelle</td><td class="p">19 €</td></tr>
+<tr><td>Vergütungsantrag</td><td class="p">19 €</td></tr>
 <tr><td>Fristversand per Fax mit Sendebericht (Ihr unterschriebenes Schreiben, bis 12 Uhr = am selben Tag)</td><td class="p">2,99 €<br><small>bis 2 Seiten, je weitere + 0,20 €</small></td></tr>
 <tr><td>Briefversand über Simplefax (Standardbrief, kein Zugangsnachweis – für Fristen das Fax nehmen)</td><td class="p">3,99 €<br><small>bis 2 Seiten, je weitere + 0,20 €</small></td></tr>
 <tr><td>Digitalisierung von Papierakten</td><td class="p">nach Umfang</td></tr>
-</table>
-<p class="note">Fax- und Briefversand sowie Digitalisierung gibt es auch zusätzlich zum Abo.</p>
-<p class="note">Einzelaufträge sind ideal zum Testen. Wer regelmäßig abgibt, fährt mit dem Abo deutlich günstiger.</p>
-</div></section>
-
-<section id="schnell" style="background:#e8f0fb"><div class="wrap">
-<h2>So schnell kommen Ihre Unterlagen zu uns</h2>
-<p class="lead">Kein Postweg, keine Wartezeit. Sie geben weiter, sobald etwas auf Ihrem Tisch landet – meist in unter einer Minute.</p>
-<div class="grid">
-<div class="box"><h3>Foto mit dem Handy</h3><p>Brief abfotografieren und über den Upload-Link senden – ohne App, ohne Konto, direkt im Browser. Dazu kurz schreiben, was gemacht werden soll.</p></div>
-<div class="box"><h3>E-Mail weiterleiten</h3><p>Post, die per Mail oder als PDF kommt (Bescheide, Rechnungen, Kontoauszüge), leiten Sie einfach an <strong>eingang@betreuerentlastung.de</strong> weiter – Betreff: Name des Betreuten und Auftrag, z. B. „Müller – Widerspruch entwerfen“.</p></div>
-<div class="box"><h3>Kurz Bescheid geben</h3><p>Infos aus dem Hausbesuch oder einem Telefonat? Sprachmemo vom Handy über den Upload-Link schicken oder kurze Mail an eingang@ – wir halten es in der Akte fest und setzen die Aufgaben daraus um.</p></div>
-<div class="box"><h3>Kontoauszüge direkt</h3><p>Umsätze als PDF oder CSV aus dem Online-Banking hochladen – daraus entstehen Rechnungslegung und Belegverzeichnis.</p></div>
-<div class="box"><h3>Gemeinsamer Aktenordner</h3><p>Für jede Akte ein geschützter Ordner in einem EU-Rechenzentrum. Dort liegen alle Dokumente und fertigen Entwürfe – Sie greifen jederzeit darauf zu.</p></div>
-<div class="box"><h3>Schnelle Rückmeldung</h3><p>Ab Auftrag: Anschreiben innerhalb von 24 Stunden, Anträge in 2 Werktagen, Rechnungslegung in 3–5 Werktagen. Alles kommt digital zurück – auf Wunsch auch als Brief.</p></div>
-</div>
-<p style="margin-top:22px"><a class="btn" href="https://betreuungsbueroschmalkalden-my.sharepoint.com/:f:/g/personal/peter_luft_betreuungen-schmalkalden_de/IgCh8rK7lVswSYBbn_-k3X8KAX5QZIs-4hXcglCJEyxnQwc" target="_blank" rel="noopener">Unterlagen jetzt hochladen</a></p>
-<p class="note">Beim Hochladen bitte Ihren Namen angeben und die Dateien nach dem Betreuten benennen (z. B. „Müller Bescheid Grundsicherung“). Kunden erhalten zum Start zusätzlich einen eigenen, geschützten Ordner je Akte.</p>
-<p class="note">Noch alte Papierakten? Sie können Ordner abfotografieren oder nach Absprache schicken – wir digitalisieren sie zum Festpreis nach Umfang der Akte. Bitte nur Kopien oder Papiere schicken, die Sie im Original nicht mehr brauchen: Alles wird nach dem Digitalisieren sofort datenschutzgerecht vernichtet. Ergebnisse gibt es digital, auf Wunsch als Ausdruck per Brief. <a href="vorlagen.html#originale">Was Sie im Original behalten müssen</a></p>
-</div></section>
-
-<section id="rechner"><div class="wrap">
-<h2>Was bringt Ihnen das?</h2>
-<p class="lead">Rechnen Sie mit Ihren eigenen Zahlen.</p>
+</table><p class="note">Fax- und Briefversand sowie Digitalisierung gibt es auch zusätzlich zum Abo.</p></details>
+<details><summary>Rabatte</summary><p>Mengenrabatt ab 40 Akten 5 %, ab 60 Akten 10 % · Treuerabatt ab dem 2. Vertragsjahr 5 % (zusammen höchstens 15 %) · Kollegen empfehlen: Sie und der Kollege erhalten je einen halben Monat gratis. Testwoche und Empfehlung kommen zusätzlich dazu.</p></details>
+<details id="rechner"><summary>Rechner: Was kostet es, was bringt es?</summary>
 <div class="calc">
+<div style="display:grid;gap:14px">
 <label><span>Ihre Betreuungen: <strong id="r-n">40</strong></span><input id="i-n" type="range" min="10" max="100" value="40"></label>
-<label><span>Ihre durchschnittliche Fallpauschale je Betreuung: <strong id="r-p">140</strong> € im Monat</span><input id="i-p" type="range" min="98" max="300" step="2" value="140"></label>
-<div class="calc-out">
-<div><span id="o-c">1.160 €</span><small>Abo Rundum im Monat (Endpreis, vor Rabatt)</small></div>
-<div><span id="o-q">21 %</span><small>Anteil an Ihren Fallpauschalen</small></div>
-<div><span id="o-h">40</span><small>Stunden Büroarbeit im Monat, die Sie zurückbekommen*</small></div>
+<label><span>Durchschnittliche Fallpauschale: <strong id="r-p">140</strong> € je Monat</span><input id="i-p" type="range" min="98" max="300" step="2" value="140"></label>
 </div>
-<p class="note">* grobe Annahme: ca. 1 Stunde Büroarbeit je Betreuung und Monat. Die Fallpauschalen 2026 liegen je nach Stufe, Wohnform und Vermögen zwischen 98 € und 427 € im Monat. Die Kosten sind als Betriebsausgabe absetzbar.</p>
+<div class="calc-out"><div><span id="o-c">1.160 €</span><small>Rundum im Monat</small></div><div><span id="o-q">21 %</span><small>Ihrer Pauschalen</small></div><div><span id="o-h">40</span><small>Stunden zurück*</small></div></div>
 </div>
-</div></section>
-<script>
-(function(){const n=document.getElementById('i-n'),pp=document.getElementById('i-p');
-function u(){const N=+n.value,P=+pp.value;document.getElementById('r-n').textContent=N;document.getElementById('r-p').textContent=P;
-const c=N*29;document.getElementById('o-c').textContent=c.toLocaleString('de-DE')+' €';
-document.getElementById('o-q').textContent=Math.round(29/P*100)+' %';
-document.getElementById('o-h').textContent=N.toLocaleString('de-DE');}
-n.oninput=pp.oninput=u;u();})();
-</script>
-
-<section id="vergleich"><div class="wrap">
-<h2>Selbst machen, Bürokraft oder Betreuerentlastung?</h2>
-<table>
+<p class="note">* grobe Annahme: ca. 1 Stunde Büroarbeit je Betreuung und Monat. Fallpauschalen 2026 je nach Stufe, Wohnform und Vermögen zwischen 98 € und 427 €. Die Kosten sind Betriebsausgaben.</p>
+</details>
+<details><summary>Selbst machen, Bürokraft oder Betreuerentlastung?</summary><table>
 <tr><th></th><th>Selbst machen</th><th>Eigene Bürokraft</th><th>Betreuerentlastung</th></tr>
 <tr><td>Kosten</td><td>Ihre Arbeitszeit</td><td>Lohn, Nebenkosten, Arbeitsplatz – auch in ruhigen Monaten</td><td class="p">fester Preis je Akte, kein Leerlauf</td></tr>
 <tr><td>Einarbeitung</td><td>–</td><td>Wochen bis Monate</td><td class="p">keine</td></tr>
 <tr><td>Urlaub / Krankheit</td><td>bleibt liegen</td><td>Vertretung nötig</td><td class="p">läuft weiter</td></tr>
 <tr><td>Fachwissen Betreuungsrecht</td><td>ja</td><td>muss aufgebaut werden</td><td class="p">aktiver Berufsbetreuer</td></tr>
-</table>
+</table></details>
 </div></section>
+<script>
+(function(){const n=document.getElementById('i-n'),pp=document.getElementById('i-p');
+function u(){const N=+n.value,P=+pp.value;document.getElementById('r-n').textContent=N;document.getElementById('r-p').textContent=P;
+document.getElementById('o-c').textContent=(N*29).toLocaleString('de-DE')+' €';
+document.getElementById('o-q').textContent=Math.round(29/P*100)+' %';
+document.getElementById('o-h').textContent=N.toLocaleString('de-DE');}
+n.oninput=pp.oninput=u;u();})();
+</script>
 
-<section id="datenschutz" style="background:#e8f0fb"><div class="wrap">
-<h2>Datenschutz und Verantwortung</h2>
-<div class="grid">
-<div class="box"><h3>Auftragsverarbeitung</h3><p>Mit jedem Kunden schließen wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p></div>
-<div class="box"><h3>Geschützte Ablage</h3><p>Ihre Unterlagen liegen verschlüsselt in Rechenzentren in der EU und werden nach Vertragsende gelöscht. Für die Auswertung nutze ich KI nur im geschäftlichen Tarif mit Auftragsverarbeitungsvertrag – ohne Training mit Ihren Daten.</p></div>
-<div class="box"><h3>Keine Rechtsberatung</h3><p>Wir erstellen Entwürfe und Berechnungen. Entscheidungen, Unterschrift und Versand bleiben beim bestellten Betreuer.</p></div>
-</div>
-</div></section>
-
-<section id="ueber"><div class="wrap about">
-<div class="badge"><h3 style="margin-top:0">Von einem Berufsbetreuer für Berufsbetreuer</h3><p>Ich weiß, wie viel Zeit Rechnungslegungen, Anträge und Berichte kosten – weil ich sie selbst jede Woche mache.</p>
-<ul style="margin:14px 0 0;padding-left:20px;line-height:1.8">
-<li>über 50 eigene Betreuungen</li>
-<li>früher Heimleitung einer Pflegeeinrichtung</li>
-<li>Bachelor of Arts Soziale Arbeit</li>
-<li>Büro komplett digital</li>
+<section id="ueber" class="alt"><div class="wrap trustgrid">
+<div class="about"><div class="avatar">PL</div><div>
+<h3>Von einem Berufsbetreuer für Berufsbetreuer</h3>
+<p>Ich bin Peter Luft, selbstständiger Berufsbetreuer aus dem Raum Schmalkalden-Meiningen in Thüringen, mit über 50 eigenen Betreuungen vor allem beim Amtsgericht Meiningen. Vorher habe ich als Heimleitung eine Pflegeeinrichtung geführt und kenne die Seite von Pflegekassen, Sozialämtern und Angehörigen. Studiert habe ich Soziale Arbeit.</p>
+<p>Mein Büro arbeitet komplett digital – so bleibt mir mehr Zeit für die Menschen, die ich betreue. Genau diese Abläufe biete ich jetzt Kolleginnen und Kollegen an: schnelle, ehrliche Antworten, saubere Entwürfe, absolute Verschwiegenheit.</p>
+<div class="chips"><span>über 50 Betreuungen</span><span>früher Heimleitung</span><span>B.A. Soziale Arbeit</span><span>digitales Büro</span></div>
+</div></div>
+<div id="datenschutz" class="card"><h3 style="font-size:1.2rem;margin-bottom:8px">Datenschutz &amp; Verantwortung</h3>
+<ul class="check">
+<li>Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO mit jedem Kunden</li>
+<li>Verschwiegenheit nach § 203 StGB</li>
+<li>Ablage in Microsoft 365, Speicherort EU, Löschung nach Vertragsende</li>
+<li>KI nur im gewerblichen Tarif mit AV-Vertrag – kein Training mit Ihren Daten</li>
+<li>Alles ist Entwurf: Entscheidung, Unterschrift und Versand bleiben bei Ihnen. Keine Rechtsberatung.</li>
 </ul></div>
-<div>
-<h2>Wer steckt dahinter?</h2>
-<p>Ich bin Peter Luft, selbstständiger rechtlicher Berufsbetreuer aus dem Raum Schmalkalden-Meiningen in Thüringen. Ich führe über 50 Betreuungen, vor allem beim Amtsgericht Meiningen. Rechnungslegung, Vermögensverzeichnis, Grundsicherung, Pflegegrad, Widerspruch, Schuldenregulierung – jeden dieser Arbeitsschritte kenne ich aus der eigenen Praxis, nicht aus dem Lehrbuch.</p>
-<p>Bevor ich Berufsbetreuer wurde, habe ich als Heimleitung eine Pflegeeinrichtung geführt. Dort habe ich die andere Seite kennengelernt: Pflegekassen, Sozialämter, Angehörige, Ärzte und Betreuer – und wo die Zusammenarbeit hakt. Studiert habe ich Soziale Arbeit.</p>
-<p>Mein eigenes Büro arbeitet konsequent digital: elektronische Post an Gerichte und Behörden, Akten in der Cloud, Entwürfe mit KI-Unterstützung und jedes Ergebnis geprüft, bevor es rausgeht. So bleibt mir mehr Zeit für die Menschen, die ich betreue. Genau diese Abläufe biete ich jetzt Kolleginnen und Kollegen an.</p>
-<p><strong>Was Sie von mir erwarten können:</strong> schnelle und ehrliche Antworten – auch wenn etwas nicht geht –, saubere Entwürfe, absolute Verschwiegenheit und einen Datenschutzvertrag als Standard.</p>
-</div>
 </div></section>
 
-<section id="fragen" style="background:#e8f0fb"><div class="wrap">
+<section id="fragen"><div class="wrap">
 <h2>Häufige Fragen</h2>
+<p class="lead">Ihre Frage ist nicht dabei? Fragen Sie unten rechts den KI-Assistenten oder rufen Sie an: <a href="tel:+4936836539243">03683 6539243</a>.</p>
 <details><summary>Darf ich die Rechnungslegung von einem Dienstleister vorbereiten lassen?</summary><p>Ja. Sie können Hilfskräfte und Dienstleister für Schreib- und Vorarbeiten einsetzen. Die Rechnungslegung prüfen, unterschreiben und verantworten Sie weiterhin selbst.</p></details>
 <details><summary>Wie sicher sind die Daten meiner Betreuten?</summary><p>Wir arbeiten auf Grundlage eines Vertrags zur Auftragsverarbeitung, mit verschlüsselter Ablage in der EU und Löschung nach Vertragsende. Für das Auswerten von Unterlagen und das Vorschreiben von Entwürfen setze ich KI ein – ausschließlich in einem geschäftlichen Tarif mit Auftragsverarbeitungsvertrag, ohne Training mit Ihren Daten. Alle Dienste stehen offen im Vertrag.</p></details>
 <details><summary>Wie schnell bekomme ich den Entwurf?</summary><p>In der Regel innerhalb von 3–5 Werktagen nach Eingang vollständiger Unterlagen. Eilige Fälle nach Absprache.</p></details>
@@ -277,12 +221,14 @@ n.oninput=pp.oninput=u;u();})();
 <details><summary>Wie schließe ich den Vertrag ab?</summary><p>Online auf der Seite <a href="vertrag.html">Vertrag abschließen</a>: Angaben eintragen, Vertrag mit Auftragsverarbeitung lesen, mit Finger oder Maus unterschreiben. Sie erhalten sofort Ihr PDF, ich bestätige die Annahme mit dem gegengezeichneten Vertrag per E-Mail.</p></details>
 <details><summary>Wer ist für die fertigen Schreiben verantwortlich?</summary><p>Sie. Alles, was ich liefere, ist ein Entwurf. Sie prüfen ihn, unterschreiben und versenden selbst – so wie bei jeder Bürokraft.</p></details>
 <details><summary>Überwachen Sie meinen Posteingang und meine Fristen?</summary><p>Nein. Ich erledige, was Sie konkret beauftragen. Posteingang und Fristen behalten Sie selbst im Blick – nennen Sie im Auftrag einfach die Frist, dann richte ich mich danach.</p></details>
+<details><summary>Kann ich das vorher ausprobieren?</summary><p>Ja, zweimal: Ohne Vertrag und ohne echte Daten üben Sie den ganzen Ablauf <a href="ausprobieren.html">mit unserem Testklienten Max Mustermann</a> – Übungsunterlagen, Übungsauftrag, Ergebnis-Beispiel. Nach Vertragsabschluss ist dann die erste Woche für Ihren ersten Betreuten kostenlos: Alle Aufträge zu dieser Akte, die in den ersten 7 Tagen eingehen, berechne ich nicht.</p></details>
 <details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Sie können jederzeit einzelne Akten beauftragen. Wer den Papierkram komplett abgeben will, nimmt das Abo: 12 Monate Laufzeit, danach monatlich kündbar.</p></details>
 </div></section>
 
 <section id="kontakt" class="contact"><div class="wrap">
-<h2>Testauftrag anfragen</h2>
-<p class="lead">Schreiben Sie kurz, was Sie brauchen. Sie erhalten innerhalb eines Werktags einen Festpreis.</p>
+<div>
+<h2>Anfrage stellen</h2>
+<p class="lead">Schreiben Sie kurz, was Sie brauchen. Sie bekommen innerhalb eines Werktags eine Antwort mit Festpreis.</p>
 <form id="anfrage">
 <input type="hidden" name="subject" value="Neue Anfrage über betreuerentlastung.de">
 <input type="hidden" name="from_name" value="Betreuerentlastung Website">
@@ -320,10 +266,21 @@ document.getElementById('anfrage').addEventListener('submit', async (e) => {
   } finally { btn.disabled = false; }
 });
 </script>
-<p style="margin-top:20px">Oder direkt: <a style="color:#fdba74" href="mailto:info@betreuerentlastung.de">info@betreuerentlastung.de</a> · <a style="color:#fdba74" href="tel:+4917663720789">0176 63720789</a></p>
+</div>
+<div class="side">
+<h3 style="margin-top:0">Direkt erreichen</h3>
+<p>📞 <a href="tel:+4936836539243">03683 6539243</a></p>
+<p>✉️ <a href="mailto:info@betreuerentlastung.de">info@betreuerentlastung.de</a></p>
+<p>📥 Unterlagen: <a href="mailto:eingang@betreuerentlastung.de">eingang@betreuerentlastung.de</a></p>
+<hr style="border:0;border-top:1px solid rgba(255,255,255,.2);margin:16px 0">
+<p><b>Erst ausprobieren?</b> Üben Sie ohne echte Daten <a href="ausprobieren.html">mit unserem Testklienten</a>.</p>
+<p><b>Gleich starten?</b> <a href="vertrag.html">Vertrag online abschließen</a> – erste Woche kostenlos.</p>
+<p><b>Gratis:</b> <a href="vorlagen.html">Vorlagen, Muster und Praxistipps</a></p>
+</div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Betreuerentlastung · Peter Luft · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="vertrag.html">Vertrag abschließen</a> · <a href="vorlagen.html">Gratis-Vorlagen und Tipps</a>
+<footer><div class="wrap">© 2026 Betreuerentlastung · Peter Luft · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="vertrag.html">Vertrag abschließen</a> · <a href="ausprobieren.html">Ausprobieren</a> · <a href="vorlagen.html">Gratis-Vorlagen und Tipps</a>
 <div style="margin-top:10px;font-size:.9rem;opacity:.85">Weitere Angebote: <a href="https://vermieterentlastung.de">Vermieterentlastung – Nebenkostenabrechnung für Vermieter</a> · <a href="https://geldhirn.de">Geldhirn – Rechner und Strom-/Gastarife</a></div></div></footer>
+<script src="js/assistent.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausprobieren mit Testklient – Betreuerentlastung</title>
+<meta name="description" content="Üben Sie den Ablauf mit einem fiktiven Testklienten: Übungsunterlagen herunterladen, Übungsauftrag erteilen, Ergebnis ansehen – ohne echte Daten und ohne Vertrag.">
+<style>
+:root{--blue:#0a4db0;--blue-dark:#062f73;--orange:#c2410c;--orange-dark:#9a3412;--bg:#f1f5fa;--ink:#10192b;--muted:#4a5568;--line:#dbe4f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--blue)}header{background:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.15)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:#fff;font-weight:800;text-decoration:none;font-size:1.15rem}.logo span{color:#fdba74}header nav a{color:#fff;margin-left:16px;font-size:.95rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}section{padding:40px 0}h1{font-size:2rem;line-height:1.2;margin:0 0 10px}h2{font-size:1.5rem;margin:0 0 16px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.box h3{margin:6px 0 2px;font-size:1.05rem}.box p{margin:6px 0;font-size:.93rem}.box .sub{color:var(--orange);font-weight:600;font-size:.85rem;margin:0}
+.box .btn{margin-top:auto;align-self:flex-start}
+.tag{display:inline-block;background:#e8f0fb;color:var(--blue);font-weight:700;font-size:.75rem;padding:2px 8px;border-radius:6px;align-self:flex-start}
+.btn{display:inline-block;background:var(--orange);color:#fff;border-radius:9px;padding:10px 16px;font-weight:700;text-decoration:none;margin-top:8px}.btn:hover{background:var(--orange-dark)}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.tip{background:#fff;border-left:5px solid var(--orange);border-radius:10px;padding:14px 16px}.tip h3{margin:0 0 4px;font-size:1.02rem}.tip p{margin:0;font-size:.94rem}
+.orig{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:20px 24px}.orig ul{columns:2;column-gap:30px;margin:10px 0 0;padding-left:20px}
+.cta{background:var(--blue-dark);color:#fff;border-radius:14px;padding:24px}.cta p{color:#dbe7ff}
+.note{font-size:.85rem;color:var(--muted)}
+footer{background:var(--blue-dark);color:#cfe0ff;padding:20px 0;font-size:.9rem}footer a{color:#fdba74}
+@media(max-width:640px){h1{font-size:1.5rem}.orig ul{columns:1}header nav a.hide{display:none}}
+
+.steps{counter-reset:s}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.step h3{margin:0 0 6px}.step h3:before{counter-increment:s;content:counter(s);display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:28px;margin-right:10px;font-size:.95rem}
+label{font-weight:600;display:block;margin:10px 0 4px}select,input,textarea{width:100%;max-width:560px;font:inherit;padding:9px 10px;border:1px solid #b9c7da;border-radius:8px;background:#fff}
+textarea{min-height:80px}button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.hint{background:#fff7ed;border-left:4px solid var(--orange);padding:10px 14px;border-radius:8px;margin-top:10px;font-size:.93rem}
+.ok{background:#ecfdf3;border-left:4px solid #15803d;padding:10px 14px;border-radius:8px;margin-top:10px;font-size:.93rem}
+.files{list-style:none;padding:0;margin:8px 0 0}.files li{font-size:.9rem;padding:3px 0}
+.check label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:6px 0}.check input{width:auto;margin-top:5px}
+.hidden{display:none}.testwoche{background:var(--orange);color:#fff;border-radius:14px;padding:22px 24px}.testwoche h2{color:#fff;margin-bottom:6px}.testwoche p{margin:0}
+</style>
+</head>
+<body>
+<div id="vorschau-banner" style="background:#fff7ed;border-bottom:2px solid #c2410c;color:#7c2d12;padding:9px 16px;text-align:center;font-size:.92rem;line-height:1.4"><strong>Vorschau – Angebot im Aufbau.</strong> Der Starttermin steht noch nicht fest. Alle Angaben und Preise unter Vorbehalt.</div>
+<header><div class="wrap"><a class="logo" href="index.html">betreuer<span>entlastung</span>.de</a><nav><a class="hide" href="#paket">Übungsunterlagen</a><a class="hide" href="#ueben">Üben</a><a href="index.html#preise">Preise</a></nav></div></header>
+
+<section><div class="wrap">
+<h1>Ausprobieren mit Testklient</h1>
+<p class="lead">Bevor Sie echte Akten abgeben: Üben Sie den ganzen Ablauf mit Max Mustermann, unserem erfundenen Testklienten. Ohne echte Daten, ohne Vertrag, ohne Anmeldung und kostenlos.</p>
+<div class="hint" style="max-width:760px"><strong>Bitte hier keine echten Daten Ihrer Betreuten verwenden.</strong> Der Übungsbereich ist nur für den Testklienten gedacht. Echte Unterlagen schicken Sie erst nach Vertragsabschluss mit Auftragsverarbeitung.</div>
+</div></section>
+
+<section id="paket" style="padding-top:0"><div class="wrap">
+<h2>1. Übungsunterlagen für Max Mustermann</h2>
+<p class="lead">Herr Mustermann, 69, Pflegegrad 3, lebt allein in seiner Mietwohnung und bezieht Altersrente und Grundsicherung. Seine Grundsicherung läuft am 30.09.2027 aus, die Rechnungslegung ist fällig, und für 2028 braucht er eine neue Zuzahlungsbefreiung.</p>
+<div class="grid">
+<div class="box"><span class="tag">Stammblatt</span><h3>Testklient im Überblick</h3><p>Alle Daten, Stellen und Fristen auf einer Seite – so führe ich das Stammblatt je Akte.</p><a class="btn" href="uebung/20_Testklient_Stammblatt.pdf" download>PDF laden</a></div>
+<div class="box"><span class="tag">Bank</span><h3>Kontoauszüge 07–09/2027</h3><p>Drei Monatsauszüge mit Rente, Grundsicherung, Miete, Taschengeld und Pflegekosten.</p><a class="btn" href="uebung/21_Testklient_Kontoauszuege_Jul-Sep_2027.pdf" download>PDF laden</a></div>
+<div class="box"><span class="tag">Sozialamt</span><h3>Bescheid Grundsicherung</h3><p>Bewilligt bis 30.09.2027 – mit Berechnung und Hinweis auf den Weiterbewilligungsantrag.</p><a class="btn" href="uebung/22_Testklient_Bescheid_Grundsicherung.pdf" download>PDF laden</a></div>
+<div class="box"><span class="tag">Krankenkasse</span><h3>Zuzahlungsbefreiung 2027</h3><p>Bescheinigung der Krankenkasse – für 2028 ist ein neuer Antrag nötig.</p><a class="btn" href="uebung/23_Testklient_Zuzahlungsbefreiung_2027.pdf" download>PDF laden</a></div>
+</div>
+<p class="note" style="margin-top:12px">Alle Personen, Stellen und Zahlen sind frei erfunden. Für die Rechnungslegung gibt es zusätzlich das <a href="vorlagen/11_Muster_Vermoegensverzeichnis.pdf">Muster-Vermögensverzeichnis</a> als Anfangsstand.</p>
+</div></section>
+
+<section id="ueben" style="background:#e8f0fb"><div class="wrap">
+<h2>2. Übungsauftrag erteilen</h2>
+<p class="lead">So beauftragen Sie mich später auch wirklich. Hier bleibt alles in Ihrem Browser – nichts wird hochgeladen oder verschickt.</p>
+<div class="steps">
+<div class="step"><h3>Was soll erledigt werden?</h3>
+<label for="leistung">Leistung</label>
+<select id="leistung">
+<option value="">Bitte wählen …</option>
+<option value="wba">Weiterbewilligungsantrag Grundsicherung</option>
+<option value="zuz">Antrag Zuzahlungsbefreiung 2028</option>
+<option value="rl">Rechnungslegung 15.09.2026–14.09.2027</option>
+</select>
+<div id="bedarf" class="hint hidden"></div>
+</div>
+<div class="step"><h3>Unterlagen dazulegen</h3>
+<p style="margin:0">Wählen Sie die passenden Übungs-PDFs von oben aus (oder ziehen Sie sie hier hinein). Im echten Auftrag laden Sie die Dateien über den Upload-Link hoch, fotografieren Briefe mit dem Handy ab oder leiten E-Mails weiter.</p>
+<label for="dateien">Dateien</label>
+<input id="dateien" type="file" multiple accept=".pdf,.jpg,.jpeg,.png">
+<ul id="liste" class="files"></ul>
+<div id="pruefung"></div>
+</div>
+<div class="step"><h3>Frist und Hinweise</h3>
+<label for="frist">Bis wann brauchen Sie den Entwurf? (optional)</label>
+<input id="frist" type="date">
+<label for="hinweis">Hinweise für mich</label>
+<textarea id="hinweis" placeholder="z. B. Miete unverändert, bitte auch Hilfe zur Pflege für die Tagespflege ansprechen."></textarea>
+<p class="note">Ich überwache keine Fristen für Sie. Nennen Sie im Auftrag die Frist – dann richte ich mich danach.</p>
+<button class="btn" id="senden" type="button">Übungsauftrag absenden</button>
+<div id="fehler" class="hint hidden"></div>
+</div>
+</div>
+
+<div id="ergebnis" class="hidden">
+<div class="step" style="border:2px solid #15803d"><h3>Auftragsbestätigung (Übung)</h3>
+<div id="bestaetigung"></div></div>
+<div class="step"><h3>Ergebnis prüfen</h3>
+<p style="margin:0 0 8px">So bekommen Sie den Entwurf zurück – als PDF und Word. <strong>Bevor Sie unterschreiben, prüfen Sie immer selbst:</strong></p>
+<a class="btn" id="ergebnislink" href="#" target="_blank" rel="noopener">Ergebnis-Beispiel öffnen</a>
+<div class="check" id="checkliste" style="margin-top:12px"></div>
+<div id="fertig" class="ok hidden"></div>
+</div>
+</div>
+</div></section>
+
+<section id="echt"><div class="wrap">
+<h2>3. Echter Probeauftrag mit dem Testklienten</h2>
+<p class="lead">Sie möchten sehen, wie schnell und sauber ich wirklich arbeite? Schicken Sie mir einen Auftrag zu Max Mustermann. Ich erstelle den Entwurf mit den Übungsunterlagen von oben und schicke ihn Ihnen per E-Mail – kostenlos und ohne Vertrag, weil keine echten Daten im Spiel sind.</p>
+<form id="probe" style="display:grid;gap:4px;max-width:600px">
+<label for="p_name">Ihr Name</label><input id="p_name" required>
+<label for="p_mail">E-Mail für den Entwurf</label><input id="p_mail" type="email" required>
+<label for="p_leistung">Leistung</label>
+<select id="p_leistung"><option>Weiterbewilligungsantrag Grundsicherung</option><option>Antrag Zuzahlungsbefreiung 2028</option><option>Rechnungslegung 15.09.2026–14.09.2027</option><option>Eigener Übungswunsch (bitte unten beschreiben)</option></select>
+<label for="p_text">Ihr Auftrag an mich, so wie Sie ihn später auch schreiben würden</label><textarea id="p_text"></textarea>
+<label style="font-weight:400;display:flex;gap:8px"><input type="checkbox" id="p_ok" style="width:auto" required> Ich habe keine echten Daten von Betreuten eingetragen.</label>
+<button class="btn" type="submit" id="p_btn">Probeauftrag abschicken</button>
+<div id="p_msg" class="hint hidden"></div>
+</form>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="testwoche">
+<h2>Danach: Testwoche mit Ihrer ersten echten Akte</h2>
+<p>Nach Vertragsabschluss sind in der ersten Woche alle Aufträge zu Ihrem ersten Betreuten kostenlos – egal ob Abo oder Einzelauftrag. So sehen Sie an einer echten Akte, ob es für Sie passt.</p>
+<a class="btn" style="background:#fff;color:var(--orange)" href="vertrag.html">Vertrag online abschließen</a> <a class="btn" style="background:var(--blue-dark)" href="index.html#preise">Preise ansehen</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Betreuerentlastung · Peter Luft · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="index.html">Startseite</a> · <a href="vorlagen.html">Gratis-Vorlagen</a></div></footer>
+
+<script>
+var PREVIEW = true;
+var W3F_KEY = '0341754d-df9a-4d59-a2fe-c592b4325792';
+var L = {
+  wba: {name:'Weiterbewilligungsantrag Grundsicherung', wt:2, need:[['bescheid','Bescheid Grundsicherung'],['kontoauszu','Kontoauszüge der letzten 3 Monate']],
+        info:'Für eine Weiterbewilligung brauche ich: den letzten Bescheid, die Kontoauszüge der letzten 3 Monate, einen Rentennachweis (steht hier im Kontoauszug) und den Mietnachweis. Fehlt etwas, frage ich kurz nach.',
+        file:'uebung/30_Ergebnis_Weiterbewilligung_Grundsicherung.pdf',
+        check:['Stimmen Rente (1.012,40 €) und Miete (545,00 €) mit den Unterlagen überein?','Ist der Antrag rechtzeitig vor dem 30.09.2027 gestellt (ca. 6 Wochen vorher)?','Sind alle genannten Anlagen beigefügt?','Ist der Hinweis auf Hilfe zur Pflege für die Tagespflege gewollt?','Unterschreiben Sie Antrag und Formular selbst.']},
+  zuz: {name:'Antrag Zuzahlungsbefreiung 2028', wt:1, need:[['zuzahlung','Bescheinigung Zuzahlungsbefreiung 2027'],['bescheid','aktueller Bescheid Grundsicherung']],
+        info:'Für die Zuzahlungsbefreiung brauche ich die Bescheinigung vom Vorjahr und den aktuellen Bescheid über Grundsicherung.',
+        file:'uebung/31_Ergebnis_Zuzahlungsbefreiung_2028.pdf',
+        check:['Stimmt die Versichertennummer (M000000001)?','Ist der Grundsicherungsbescheid für 2028 schon weiterbewilligt? Sonst nachreichen.','Betreuerausweis als Kopie beilegen.','Unterschreiben Sie selbst.']},
+  rl:  {name:'Rechnungslegung 15.09.2026–14.09.2027', wt:5, need:[['kontoauszu','Kontoauszüge für den ganzen Zeitraum'],['verm','Vermögensverzeichnis bzw. letzte Rechnungslegung (Anfangsstand)']],
+        info:'Für die Rechnungslegung brauche ich die Kontoauszüge für den ganzen Zeitraum, den Anfangsstand (Vermögensverzeichnis oder letzte Rechnungslegung), Belege zu größeren Ausgaben und den Gesamtbeleg für Bargeld. Im Übungspaket liegen nur 3 Monate – das Ergebnis-Beispiel zeigt das ganze Jahr.',
+        file:'vorlagen/13_Muster_Rechnungslegung.pdf',
+        check:['Stimmt der Endbestand (494,92 €) mit dem letzten Kontoauszug überein?','Passt der Anfangsbestand zum Vermögensverzeichnis bzw. zur letzten Rechnungslegung?','Sind alle Barauszahlungen durch den Gesamtbeleg gedeckt?','Sind Sparbuch und Sterbegeldversicherung unter „übriges Vermögen“ erfasst?','Unterschreiben Sie die Rechnungslegung selbst.']}
+};
+var $ = function(id){return document.getElementById(id)};
+var files = [];
+function addWT(d, n){ d = new Date(d); while(n>0){ d.setDate(d.getDate()+1); var w=d.getDay(); if(w!==0&&w!==6) n--; } return d; }
+function fmt(d){ return d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function pruefe(){
+  var k = $('leistung').value, out = $('pruefung');
+  if(!k || !files.length){ out.innerHTML=''; return; }
+  var names = files.map(function(f){return f.name.toLowerCase();});
+  var fehlt = L[k].need.filter(function(n){ return !names.some(function(x){return x.indexOf(n[0])>=0;}); });
+  out.innerHTML = fehlt.length ? '<div class="hint">Da fehlt noch etwas: '+fehlt.map(function(n){return n[1];}).join(', ')+'. Im echten Auftrag würde ich kurz nachfragen – schneller geht es, wenn alles gleich dabei ist.</div>'
+                               : '<div class="ok">Vollständig – damit kann ich direkt loslegen.</div>';
+}
+$('leistung').addEventListener('change', function(){ var k=this.value, b=$('bedarf'); if(k){ b.textContent=L[k].info; b.classList.remove('hidden'); } else b.classList.add('hidden'); pruefe(); });
+function setFiles(list){ files = Array.prototype.slice.call(list); $('liste').innerHTML = files.map(function(f){ return '<li>📄 '+esc(f.name)+' <span class="note">('+Math.max(1,Math.round(f.size/1024))+' KB, bleibt in Ihrem Browser)</span></li>'; }).join(''); pruefe(); }
+$('dateien').addEventListener('change', function(){ setFiles(this.files); });
+document.querySelector('#ueben .steps').addEventListener('dragover', function(e){ e.preventDefault(); });
+document.querySelector('#ueben .steps').addEventListener('drop', function(e){ e.preventDefault(); if(e.dataTransfer.files.length) setFiles(e.dataTransfer.files); });
+$('senden').addEventListener('click', function(){
+  var k = $('leistung').value, f = $('fehler');
+  if(!k){ f.textContent='Bitte zuerst eine Leistung wählen.'; f.classList.remove('hidden'); return; }
+  if(!files.length){ f.textContent='Bitte mindestens eine Übungsunterlage auswählen – zum Beispiel die Kontoauszüge oder den Bescheid von oben.'; f.classList.remove('hidden'); return; }
+  f.classList.add('hidden');
+  var l = L[k], heute = new Date(), richt = addWT(heute, l.wt), frist = $('frist').value ? new Date($('frist').value+'T12:00:00') : null;
+  var nr = 'UEB-' + heute.getFullYear() + String(heute.getMonth()+1).padStart(2,'0') + String(heute.getDate()).padStart(2,'0') + '-' + Math.floor(100+Math.random()*900);
+  var h = '<p style="margin:0">Vielen Dank, Ihr Auftrag ist eingegangen.</p><ul style="margin:8px 0;padding-left:20px">'
+    + '<li>Auftragsnummer: <strong>'+nr+'</strong></li><li>Akte: Max Mustermann (Testklient)</li><li>Leistung: '+esc(l.name)+'</li>'
+    + '<li>Unterlagen: '+files.length+' Datei(en)</li><li>Voraussichtlich fertig: <strong>'+fmt(richt)+'</strong> (Richtwert '+l.wt+' Werktag'+(l.wt>1?'e':'')+')</li>';
+  if(frist) h += '<li>Ihre Frist: '+fmt(frist)+(frist < richt ? ' – <strong>knapp</strong>, ich melde mich, ob es klappt' : ' – passt')+'</li>';
+  if($('hinweis').value.trim()) h += '<li>Ihr Hinweis: „'+esc($('hinweis').value.trim())+'“</li>';
+  h += '</ul><p class="note" style="margin:0">Im echten Betrieb bekommen Sie diese Bestätigung per E-Mail. Abgerechnet wird erst nach Erledigung.</p>';
+  $('bestaetigung').innerHTML = h;
+  $('ergebnislink').href = l.file;
+  $('checkliste').innerHTML = l.check.map(function(c,i){ return '<label><input type="checkbox" class="ck"> '+esc(c)+'</label>'; }).join('');
+  $('fertig').classList.add('hidden');
+  Array.prototype.forEach.call(document.querySelectorAll('.ck'), function(c){ c.addEventListener('change', function(){
+    var all = Array.prototype.every.call(document.querySelectorAll('.ck'), function(x){return x.checked;});
+    var fe = $('fertig'); if(all){ fe.innerHTML='<strong>Geschafft.</strong> Genau so läuft es mit echten Akten: Sie beauftragen, ich bereite vor, Sie prüfen und unterschreiben. Probieren Sie noch eine andere Leistung – oder starten Sie mit der kostenlosen Testwoche.'; fe.classList.remove('hidden'); } else fe.classList.add('hidden'); }); });
+  $('ergebnis').classList.remove('hidden');
+  $('ergebnis').scrollIntoView({behavior:'smooth'});
+});
+$('probe').addEventListener('submit', async function(e){
+  e.preventDefault(); var m = $('p_msg'); m.classList.remove('hidden');
+  if(PREVIEW){ m.textContent = 'Vorschau: Probeaufträge sind erst ab Start des Angebots möglich. Den Übungsauftrag oben können Sie schon jetzt durchspielen.'; return; }
+  $('p_btn').disabled = true; m.textContent = 'Wird gesendet …';
+  try{
+    var r = await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body: JSON.stringify({access_key:W3F_KEY, subject:'PROBEAUFTRAG Testklient – '+$('p_leistung').value, from_name:'betreuerentlastung.de Übungsbereich',
+        name:$('p_name').value, email:$('p_mail').value, leistung:$('p_leistung').value, auftrag:$('p_text').value, testklient:'Max Mustermann (fiktiv)'})});
+    var j = await r.json(); if(!j.success) throw new Error(j.message||'Fehler');
+    m.className='ok'; m.textContent='Danke! Ihr Probeauftrag ist angekommen. Den Entwurf bekommen Sie per E-Mail.'; $('probe').reset();
+  }catch(err){ m.textContent='Das hat nicht geklappt. Bitte schreiben Sie an info@betreuerentlastung.de.'; }
+  $('p_btn').disabled = false;
+});
+</script>
+<script src="js/assistent.js" defer></script>
+</body>
+</html>
