@@ -55,6 +55,7 @@ h2{color:var(--blue-dark);font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
 .ribbon{margin-top:18px;background:linear-gradient(90deg,#fff7ed,#ffedd5);border:1.5px solid #fdba74;border-radius:var(--r);padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .ribbon b{color:var(--orange-dark)}
 .spiele{padding:28px 0}.spielbox{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:center;background:linear-gradient(120deg,#eef4fd,#fff7ed);border:1px solid var(--line);border-radius:var(--r);padding:24px 28px}.spielicons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:2.4rem;text-align:center}.spielicons span{background:#fff;border-radius:14px;padding:10px 0;box-shadow:0 2px 8px rgba(4,31,77,.08)}@media(max-width:700px){.spielbox{grid-template-columns:1fr}.spielicons{grid-template-columns:repeat(6,1fr);font-size:1.6rem}}
+.stufen{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.stufen button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}.stufen button small{font-weight:400;color:#56657e}.stufen button.on{border-color:var(--orange);background:#fff7ed;color:var(--orange-dark)}.laufzeit{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}.laufzeit h3{margin:0 0 8px;font-size:1.05rem}.laufzeit table{width:100%;border-collapse:collapse;font-size:.92rem}.laufzeit td,.laufzeit th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.laufzeit .p{white-space:nowrap;font-weight:700}.laufzeit tr.best td{background:#fff7ed}.laufzeit .note{margin:10px 0 0}
 .paybox{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}.paybox .pm{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem;font-weight:600}.paybox .pm.hot{border-color:#fdba74;background:#fff7ed}.paybox .pm small{font-weight:400;color:#56657e}.paybox p{margin:10px 0 0;font-size:.9rem}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef4fd;color:var(--blue-dark)}td.p{font-weight:700;color:var(--orange);white-space:nowrap}
@@ -136,7 +137,7 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 </script>
 <div class="blick"><div class="wrap"><div class="grid4">
-<div class="tile"><b>ab 6 €</b><span>je Akte im Monat – Rundum-Abo 29 €</span></div>
+<div class="tile"><b>ab 5 €</b><span>je Akte im Monat – Rundum-Abo ab 25 €</span></div>
 <div class="tile hot"><b>1. Woche gratis</b><span>alle Aufträge zu Ihrem ersten Betreuten</span></div>
 <div class="tile"><b>1–5 Werktage</b><span>vom Auftrag bis zum fertigen Entwurf</span></div>
 <div class="tile"><b>0 Einarbeitung</b><span>kein Urlaubs- und Krankheitsausfall</span></div>
@@ -171,20 +172,28 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 
 <section id="preise"><div class="wrap">
 <h2>Preise</h2>
-<p class="lead">Endpreise – als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG). Abos ab 10 Akten, monatlich kündbar.</p>
+<p class="lead">Endpreise – als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG). Abos ab 10 Akten. Der Preis richtet sich nach Ihrer Vergütungsstufe – wer weniger Pauschale bekommt, zahlt weniger.</p>
+<div class="stufen" role="group" aria-label="Vergütungsstufe"><button type="button" class="on" data-s="1">Ich rechne nach Stufe 1 ab <small>früher Tabelle A/B</small></button><button type="button" data-s="2">Ich rechne nach Stufe 2 ab <small>früher Tabelle C</small></button></div>
 <div class="prices">
-<div class="pcard top"><span class="tag">Empfehlung</span><h3>Abo Rundum</h3><div class="amount">29 €<small> je Akte / Monat</small></div>
-<ul><li>Rechnungslegung, Jahresbericht, Vermögensverzeichnis</li><li>alle Anträge und Anschreiben</li><li>alle Vergütungsanträge</li><li>Bestellungsanzeigen, Abmeldungen, Schlussbericht</li><li>Stammblatt je Akte</li><li>Energiekosten-Check inklusive</li></ul>
+<div class="pcard top"><span class="tag">Empfehlung</span><h3>Abo Rundum</h3><div class="amount"><span data-p1="25 €" data-p2="32 €">25 €</span><small> je Akte / Monat</small></div>
+<ul><li>bei 12 Monaten: alles inklusive</li><li>Rechnungslegung, Jahresbericht, Vermögensverzeichnis</li><li>Anträge, Widersprüche und Anschreiben</li><li>alle Vergütungsanträge, Anzeigen, Stammblatt</li><li>Energiekosten-Check inklusive</li></ul>
 <a class="btn" href="vertrag.html">Online abschließen</a></div>
-<div class="pcard"><span class="tag" style="background:var(--blue)">Pflicht</span><h3>Abo Basis</h3><div class="amount">14 €<small> mit Vermögenssorge</small></div><div class="amount" style="font-size:1.6rem">6 €<small> ohne Vermögenssorge</small></div>
-<ul><li>Rechnungslegung inkl. Belegverzeichnis</li><li>Jahresbericht-Entwurf</li><li>alle Vergütungsanträge</li></ul>
+<div class="pcard"><span class="tag" style="background:var(--blue)">Pflicht</span><h3>Abo Basis</h3><div class="amount"><span data-p1="12 €" data-p2="15 €">12 €</span><small> mit Vermögenssorge</small></div><div class="amount" style="font-size:1.6rem"><span data-p1="5 €" data-p2="6 €">5 €</span><small> ohne Vermögenssorge</small></div>
+<ul><li>Rechnungslegung inkl. Belegverzeichnis</li><li>Jahresbericht-Entwurf</li><li>alle Vergütungsanträge</li><li>immer 12 Monate Laufzeit</li></ul>
 <a class="btn line" href="vertrag.html">Online abschließen</a></div>
 <div class="pcard"><span class="tag" style="background:#475569">Ohne Abo</span><h3>Einzelauftrag</h3><div class="amount">ab 19 €<small> je Auftrag</small></div>
 <ul><li>Rechnungslegung 129 €</li><li>Rechnungslegung + Jahresbericht 169 €</li><li>Antrag 49 € · Anschreiben 19 €</li><li>Fax 2,99 € · Brief 3,99 €</li></ul>
 <a class="btn line" href="#kontakt">Anfragen</a></div>
 </div>
+<div class="laufzeit"><h3>Je länger gebucht, desto mehr ist freigeschaltet</h3>
+<table><tr><th>Laufzeit</th><th>Abo Rundum je Akte</th><th>Freigeschaltet</th></tr>
+<tr><td>1 Monat</td><td class="p"><span data-p1="25 €" data-p2="32 €">25 €</span></td><td>Anschreiben und Anforderungen, Vergütungsanträge, Anzeigen, Stammblatt, Energie-Check</td></tr>
+<tr><td>3 Monate</td><td class="p"><span data-p1="75 €" data-p2="96 €">75 €</span></td><td>+ alle Anträge und Widersprüche</td></tr>
+<tr><td>6 Monate</td><td class="p"><span data-p1="150 €" data-p2="192 €">150 €</span></td><td>+ Jahresbericht und Vermögensverzeichnis mit Anfangsbericht</td></tr>
+<tr class="best"><td>12 Monate</td><td class="p"><span data-p1="300 €" data-p2="384 €">300 €</span></td><td><b>alles</b> – auch die Rechnungslegung</td></tr></table>
+<p class="note">Feste Laufzeit, verlängert sich automatisch (Kündigung 14 Tage zum Ende). Endet eine Betreuung, endet die Akte zum Monatsende – ohne Restzahlung. Je Akte enthalten: Stufe 1 bis 3 Anschreiben im Monat und 4 Anträge im Jahr, Stufe 2 bis 5 Anschreiben und 8 Anträge; darüber zum halben Einzelpreis.</p></div>
 <div class="ribbon"><div><b>Testwoche:</b> In den ersten 7 Tagen nach Vertragsbeginn sind alle Aufträge zu Ihrem ersten Betreuten kostenlos. Ohne Abo-Zwang, einmal je Kunde.</div><a class="btn sm" href="ausprobieren.html">Vorher üben</a></div>
-<p class="note" style="margin-top:12px"><b>Im Abo enthalten:</b> alle laufenden Aufgaben ab Vertragsbeginn, Rechnungslegung und Jahresbericht einmal je Akte und Berichtszeitraum, Nachbesserungen fürs Gericht inklusive. Jede Abo-Akte gehört fest zu einem Betreuten (Name und Geburtsdatum) und kann nicht getauscht werden. Monatlich kündbar; endet eine Akte vor 12 Monaten, werden erledigte Jahresleistungen zum Einzelpreis nachberechnet (gezahlte Beiträge angerechnet). Rückstände aus der Zeit vor Vertragsbeginn berechne ich zum Einzelpreis – mit Festpreis vorab.</p>
+<p class="note" style="margin-top:12px"><b>Im Abo enthalten:</b> alle laufenden Aufgaben ab Vertragsbeginn, Rechnungslegung und Jahresbericht einmal je Akte und Berichtszeitraum, Nachbesserungen fürs Gericht inklusive. Jede Abo-Akte gehört fest zu einem Betreuten (Name und Geburtsdatum) und kann nicht getauscht werden. Rückstände aus der Zeit vor Vertragsbeginn berechne ich zum Einzelpreis – mit Festpreis vorab.</p>
 <div class="paybox"><b>Bezahlen, wie es Ihnen passt:</b>
 <span class="pm hot">SEPA-Lastschrift <small>empfohlen</small></span><span class="pm">Jahresvorauszahlung <small>2 % Skonto</small></span><span class="pm">Überweisung</span><span class="pm">PayPal</span><span class="pm">Karte</span>
 <p>Standard ist die Lastschrift: Das Mandat erteilen Sie nach Vertragsabschluss in einer Minute über den Zahlungsdienst Stripe, abgebucht wird frühestens 5 Tage nach der Rechnung. Wer das Abo 12 Monate im Voraus überweist, spart 2 %.</p></div>
@@ -207,9 +216,10 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 <div class="calc">
 <div style="display:grid;gap:14px">
 <label><span>Ihre Betreuungen: <strong id="r-n">40</strong></span><input id="i-n" type="range" min="10" max="100" value="40"></label>
+<label><span>Ihre Stufe: <select id="i-s"><option value="1">Stufe 1</option><option value="2">Stufe 2</option></select></span></label>
 <label><span>Durchschnittliche Fallpauschale: <strong id="r-p">140</strong> € je Monat</span><input id="i-p" type="range" min="98" max="300" step="2" value="140"></label>
 </div>
-<div class="calc-out"><div><span id="o-c">1.160 €</span><small>Rundum im Monat</small></div><div><span id="o-q">21 %</span><small>Ihrer Pauschalen</small></div><div><span id="o-h">40</span><small>Stunden zurück*</small></div></div>
+<div class="calc-out"><div><span id="o-c">1.000 €</span><small>Rundum im Monat</small></div><div><span id="o-q">21 %</span><small>Ihrer Pauschalen</small></div><div><span id="o-h">40</span><small>Stunden zurück*</small></div></div>
 </div>
 <p class="note">* grobe Annahme: ca. 1 Stunde Büroarbeit je Betreuung und Monat. Fallpauschalen 2026 je nach Stufe, Wohnform und Vermögen zwischen 98 € und 427 €. Die Kosten sind Betriebsausgaben.</p>
 </details>
@@ -224,10 +234,11 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 <script>
 (function(){const n=document.getElementById('i-n'),pp=document.getElementById('i-p');
 function u(){const N=+n.value,P=+pp.value;document.getElementById('r-n').textContent=N;document.getElementById('r-p').textContent=P;
-document.getElementById('o-c').textContent=(N*29).toLocaleString('de-DE')+' €';
-document.getElementById('o-q').textContent=Math.round(29/P*100)+' %';
+const R=document.getElementById('i-s').value==='2'?32:25;document.getElementById('o-c').textContent=(N*R).toLocaleString('de-DE')+' €';
+document.getElementById('o-q').textContent=Math.round(R/P*100)+' %';
 document.getElementById('o-h').textContent=N.toLocaleString('de-DE');}
-n.oninput=pp.oninput=u;u();})();
+n.oninput=pp.oninput=u;document.getElementById('i-s').onchange=function(){pp.value=this.value==='2'?185:140;u();};u();})();
+document.querySelectorAll('.stufen button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.stufen button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-p1]').forEach(e=>e.textContent=e.dataset['p'+b.dataset.s]);});
 </script>
 
 <section id="ueber" class="alt"><div class="wrap trustgrid">
@@ -256,7 +267,7 @@ n.oninput=pp.oninput=u;u();})();
 <details><summary>Darf ich Daten meiner Betreuten überhaupt weitergeben?</summary><p>Ja, wenn ein Vertrag zur Auftragsverarbeitung besteht und der Dienstleister zur Verschwiegenheit verpflichtet ist. Beides ist bei uns Standard. Sie bleiben Verantwortlicher im Sinne der DSGVO.</p></details>
 <details><summary>Arbeiten Sie auch mit meiner Betreuungssoftware?</summary><p>Wir arbeiten mit den Unterlagen, die Sie uns geben – Kontoauszüge als PDF oder CSV, Bescheide, Vorjahresbericht. Ergebnisse kommen als Word und PDF, die Sie in jede Software übernehmen können.</p></details>
 <details><summary>Wie funktioniert der Energiekosten-Check?</summary><p>Er gehört zu jedem Auftrag dazu und ist für Sie kostenlos: Liegen Strom- oder Gasabrechnungen in den Unterlagen, vergleichen wir die Verträge mit aktuellen Tarifen und schicken Ihnen einen Vorschlag. Ob gewechselt wird, entscheiden Sie als Betreuer; einzelne Akten können Sie ausnehmen. Für die Vermittlung erhalten wir eine Provision vom Versorger – Ihre Betreuten zahlen dafür nichts extra.</p></details>
-<details><summary>Was zählt als Akte?</summary><p>Jede Betreuung, die Sie führen. Im Abo Rundum kostet jede Akte 29 € im Monat, im Abo Basis 14 € mit und 6 € ohne Vermögenssorge. Neue oder beendete Betreuungen passen wir zum nächsten Monat an.</p></details>
+<details><summary>Was zählt als Akte?</summary><p>Jede Betreuung, die Sie führen. Im Abo Rundum kostet jede Akte 25 € im Monat (Stufe 1) oder 32 € (Stufe 2), im Abo Basis 12 € bzw. 15 € mit und 5 € bzw. 6 € ohne Vermögenssorge. Neue Betreuungen nehmen wir jederzeit auf; endet eine Betreuung, endet die Akte zum Monatsende.</p></details>
 <details><summary>Ich habe noch alles in Papierordnern. Geht das trotzdem?</summary><p>Ja. Neue Post scannen Sie einfach ein – am Scanner oder mit einer kostenlosen Scan-App am Handy. Alte Ordner digitalisieren wir zum Festpreis nach Umfang – abfotografiert oder nach Absprache per Post. Bitte nur Kopien schicken: Papier wird nach dem Digitalisieren sofort datenschutzgerecht vernichtet. Urkunden, Ausweise, Betreuerausweis, Testamente, Vollmachten und Sparbücher behalten Sie im Original. Danach läuft alles digital.</p></details>
 <details><summary>Was bleibt bei mir als Betreuer?</summary><p>Alles, was Sie persönlich tun müssen: der Kontakt zu Ihren Betreuten, Entscheidungen, Unterschrift und Versand. Wir bereiten vor – Sie prüfen und entscheiden. Eine Rechtsberatung findet nicht statt.</p></details>
 <details><summary>Wie schließe ich den Vertrag ab?</summary><p>Online auf der Seite <a href="vertrag.html">Vertrag abschließen</a>: Angaben eintragen, Vertrag mit Auftragsverarbeitung lesen, mit Finger oder Maus unterschreiben. Sie erhalten sofort Ihr PDF, ich bestätige die Annahme mit dem gegengezeichneten Vertrag per E-Mail.</p></details>
@@ -264,7 +275,8 @@ n.oninput=pp.oninput=u;u();})();
 <details><summary>Überwachen Sie meinen Posteingang und meine Fristen?</summary><p>Nein. Ich erledige, was Sie konkret beauftragen. Posteingang und Fristen behalten Sie selbst im Blick – nennen Sie im Auftrag einfach die Frist, dann richte ich mich danach.</p></details>
 <details><summary>Kann ich das vorher ausprobieren?</summary><p>Ja, zweimal: Ohne Vertrag und ohne echte Daten üben Sie den ganzen Ablauf <a href="ausprobieren.html">mit unserem Testklienten Max Mustermann</a> – Übungsunterlagen, Übungsauftrag, Ergebnis-Beispiel. Nach Vertragsabschluss ist dann die erste Woche für Ihren ersten Betreuten kostenlos: Alle Aufträge zu dieser Akte, die in den ersten 7 Tagen eingehen, berechne ich nicht.</p></details>
 <details><summary>Wie bezahle ich?</summary><p>Am einfachsten per SEPA-Lastschrift: Nach dem Vertragsabschluss bekommen Sie einen Link, über den Sie das Mandat beim Zahlungsdienst Stripe erteilen. Abgebucht wird frühestens 5 Tage nach Zugang der Rechnung. Alternativ zahlen Sie die Abo-Beiträge für 12 Monate im Voraus per Überweisung und sparen 2 % – oder Sie zahlen jede Rechnung innerhalb von 14 Tagen per Überweisung, PayPal oder Karte. Die Zahlungsweise können Sie jederzeit zum nächsten Monat ändern.</p></details>
-<details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Sie können jederzeit einzelne Akten beauftragen. Wer den Papierkram komplett abgeben will, nimmt das Abo: monatlich kündbar. Wer innerhalb der ersten 12 Monate kündigt, zahlt schon erledigte Rechnungslegungen und Berichte zum Einzelpreis nach – die gezahlten Abo-Beiträge werden angerechnet.</p></details>
+<details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Sie können jederzeit einzelne Akten zum Einzelpreis beauftragen. Wer den Papierkram abgeben will, bucht das Abo für 1, 3, 6 oder 12 Monate: Je länger die Laufzeit, desto mehr ist freigeschaltet – ab 3 Monaten alle Anträge, ab 6 Monaten Jahresbericht und Vermögensverzeichnis, mit 12 Monaten auch die Rechnungslegung.</p></details>
+<details><summary>Warum hängt der Preis von meiner Vergütungsstufe ab?</summary><p>Weil Ihre Pauschale davon abhängt: In Stufe 2 (früher Tabelle C) erhalten Sie je Betreuung rund 30 % mehr als in Stufe 1. Unser Preis liegt in beiden Stufen bei etwa einem Siebtel Ihrer durchschnittlichen Pauschale – fair für beide Seiten.</p></details>
 </div></section>
 
 <section class="spiele"><div class="wrap"><div class="spielbox">
