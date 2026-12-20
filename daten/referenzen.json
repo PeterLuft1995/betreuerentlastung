@@ -1,17 +1,25 @@
 {
   "stand": "2026-12-20",
-  "hinweis": "Zahlen aus der eigenen Betreuungspraxis seit 2025, belegt durch Bescheide und Gerichtsschreiben in den Akten. Anonymisiert, ohne Namen.",
+  "hinweis": "Zahlen aus der eigenen Betreuungspraxis, anonymisiert und ohne Namen. Erstellt und eingereicht seit Januar 2025; die Aktenpflege 2026 ist aufs ganze Jahr hochgerechnet.",
   "kennzahlen": [
-    {"id": "akten", "wert": 54, "plus": false, "label": "laufende Betreuungen im eigenen Büro"},
-    {"id": "rl", "wert": 32, "plus": false, "label": "Rechnungslegungen erstellt"},
-    {"id": "jb", "wert": 27, "plus": false, "label": "Jahresberichte erstellt"},
+    {"id": "seiten", "wert": 26500, "plus": false, "label": "Seiten 2026 eingescannt, benannt und einsortiert"},
+    {"id": "dokumente", "wert": 8000, "plus": true, "label": "Dokumente 2026 in die Akten gepflegt"},
+    {"id": "rl", "wert": 32, "plus": false, "label": "Rechnungslegungen erstellt und eingereicht"},
+    {"id": "jb", "wert": 27, "plus": false, "label": "Jahresberichte erstellt und eingereicht"},
     {"id": "vv", "wert": 23, "plus": false, "label": "Vermögensverzeichnisse und Anfangsberichte"},
-    {"id": "gericht", "wert": 9, "plus": false, "label": "vom Gericht geprüft, anerkannt oder bestätigt"},
-    {"id": "hzp", "wert": 6, "plus": false, "label": "Bewilligungen Hilfe zur Pflege (10 Anträge)"},
-    {"id": "sozial", "wert": 28, "plus": false, "label": "Sozialleistungen bewilligt (Grundsicherung, Bürgergeld, Wohngeld …)"},
-    {"id": "pflege", "wert": 11, "plus": false, "label": "Pflegegrade und Pflegeleistungen bewilligt"},
-    {"id": "rundfunk", "wert": 8, "plus": false, "label": "Befreiungen vom Rundfunkbeitrag"},
-    {"id": "widerspruch", "wert": 3, "plus": false, "label": "Widersprüche erfolgreich (abgeholfen)"},
-    {"id": "fehler", "wert": 2, "plus": false, "label": "Unstimmigkeiten in Gerichtsschreiben aufgedeckt"}
-  ]
+    {"id": "antraege", "wert": 250, "plus": true, "label": "Anträge ausgefüllt und eingereicht"},
+    {"id": "antragsseiten", "wert": 1800, "plus": true, "label": "Seiten Antragsformulare ausgefüllt"},
+    {"id": "widerspruch", "wert": 13, "plus": false, "label": "Widersprüche geschrieben und eingelegt"},
+    {"id": "schreiben", "wert": 400, "plus": true, "label": "Schreiben an Ämter, Kassen, Banken und Gerichte"},
+    {"id": "konto", "wert": 500, "plus": true, "label": "Kontoauszüge und Umsatzlisten abgelegt"},
+    {"id": "verguetung", "wert": 35, "plus": false, "label": "Vergütungsanträge gestellt"},
+    {"id": "akten", "wert": 54, "plus": false, "label": "laufende Betreuungen im eigenen Büro"}
+  ],
+  "reel": ["seiten", "dokumente", "rl", "jb", "vv", "antraege", "antragsseiten", "widerspruch"],
+  "chart": {
+    "titel": "Seiten pro Monat in die Akten gepflegt (2026)",
+    "monate": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez*"],
+    "werte": [1059, 1253, 1320, 1033, 1446, 1926, 2435, 2174, 3807, 4121, 3067, 1879],
+    "fussnote": "* Dezember bis 20.12. – Quelle: Seitenzahl aller 2026 abgelegten Dokumente"
+  }
 }
