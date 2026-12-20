@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertrag digital unterzeichnen – Betreuerentlastung</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--blue:#0a4db0;--blue-dark:#062f73;--orange:#c2410c;--orange-dark:#9a3412;--bg:#f1f5fa;--ink:#10192b;--muted:#4a5568;--card:#fff;--line:#dbe4f0;--ok:#15803d;--err:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}
+header{background:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:#fff;font-weight:800;text-decoration:none;font-size:1.15rem}.logo span{color:#fdba74}
+header a.back{color:#fff;font-size:.95rem}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+main{padding:26px 0 60px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:0 1px 3px rgba(10,30,60,.05)}
+.card h2{margin:0 0 14px;font-size:1.2rem;display:flex;gap:10px;align-items:center}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:.95rem;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{width:100%;padding:11px 12px;border:1px solid #b9c6d8;border-radius:9px;font:inherit;background:#fff}
+input:focus,select:focus{outline:3px solid #bfd6fb;border-color:var(--blue)}
+.price{margin-top:14px;background:#e8f0fb;border-radius:10px;padding:12px 14px;font-size:.95rem}
+.price strong{font-size:1.1rem}
+.contract{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 18px 14px;background:#fcfdff;font-size:.92rem}
+.contract h2{font-size:1.15rem;margin:22px 0 6px;color:var(--blue-dark)}
+.contract h3{font-size:1rem;margin:16px 0 4px}
+.contract ol{padding-left:22px;margin:6px 0}
+.contract li{margin:3px 0}
+.contract p{margin:6px 0}
+.contract table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.88rem}
+.contract th,.contract td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.contract th{background:#eef3fa}
+mark{background:#fff1c2;padding:0 2px;border-radius:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.92rem}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.sigwrap{position:relative;border:2px dashed #9fb3cf;border-radius:10px;background:#fff;touch-action:none}
+#sig{display:block;width:100%;height:190px;cursor:crosshair;touch-action:none}
+.sighint{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#9aa9bd;pointer-events:none;font-size:.95rem}
+.sigline{position:absolute;left:8%;right:8%;bottom:38px;border-bottom:1px solid #c7d2e1;pointer-events:none}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--orange-dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.light{background:#fff;color:var(--blue);border:1px solid #b9c6d8;font-weight:600;padding:9px 14px}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.status.err{display:block;background:#fdecec;color:var(--err)}
+.status.ok{display:block;background:#e7f6ec;color:#14532d}
+.note{font-size:.88rem;color:var(--muted)}
+.done{display:none}
+.done.show{display:block}
+footer{background:var(--blue-dark);color:#cfe0ff;padding:20px 0;font-size:.9rem}
+footer a{color:#fdba74}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.4rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div id="vorschau-banner" style="background:#fff7ed;border-bottom:2px solid #c2410c;color:#7c2d12;padding:9px 16px;text-align:center;font-size:.92rem;line-height:1.4"><strong>Vorschau – Angebot im Aufbau.</strong> Der Starttermin steht noch nicht fest. Alle Angaben und Preise unter Vorbehalt.</div>
+<header><div class="wrap"><a class="logo" href="index.html">betreuer<span>entlastung</span>.de</a><a class="back" href="index.html#preise">Preise</a></div></header>
+<main><div class="wrap">
+
+<div id="formArea">
+<h1>Vertrag digital unterzeichnen</h1>
+<p class="lead">In vier Schritten: Angaben eintragen, Vertrag lesen, bestätigen, mit Finger oder Maus unterschreiben. Sie erhalten sofort Ihr PDF, ich bestätige die Annahme mit dem gegengezeichneten Vertrag per E-Mail.</p>
+
+<form id="vf" novalidate>
+<div class="card">
+<h2><span class="num">1</span>Ihre Angaben</h2>
+<div class="grid">
+<div><label for="f-name">Vor- und Nachname *</label><input type="text" id="f-name" autocomplete="name" required></div>
+<div><label for="f-buero">Büro / Firmierung <small>(optional)</small></label><input type="text" id="f-buero" autocomplete="organization"></div>
+<div class="full"><label for="f-anschrift">Anschrift (Straße, PLZ Ort) *</label><input type="text" id="f-anschrift" autocomplete="street-address" required></div>
+<div><label for="f-email">E-Mail *</label><input type="email" id="f-email" autocomplete="email" required></div>
+<div><label for="f-tel">Telefon <small>(optional)</small></label><input type="tel" id="f-tel" autocomplete="tel"></div>
+<div class="full"><label for="f-paket">Paket *</label>
+<select id="f-paket" required>
+<option value="rundum">Abo Rundum – 29 € je Akte</option>
+<option value="basis">Abo Basis – 14 € / 6 € je Akte</option>
+<option value="einzel">Einzelaufträge (kein Abo)</option>
+</select></div>
+<div class="abo"><label for="f-akten">Anzahl Akten gesamt *</label><input type="number" id="f-akten" min="10" step="1" inputmode="numeric" value="40"></div>
+<div class="abo"><label for="f-aktenvs">davon mit Vermögenssorge *</label><input type="number" id="f-aktenvs" min="0" step="1" inputmode="numeric" value="30"></div>
+<div><label for="f-beginn">Vertragsbeginn *</label><input type="date" id="f-beginn" required></div>
+</div>
+<div class="price" id="price"></div>
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>Vertrag lesen</h2>
+<p class="note" style="margin-top:0">Ihre Angaben sind gelb markiert und werden automatisch eingesetzt.</p>
+<div class="contract" id="contract" tabindex="0" aria-label="Vertragstext"></div>
+<div class="tools"><button type="button" class="btn light" id="preview">Vertrag als PDF ansehen (ohne Unterschrift)</button></div>
+</div>
+
+<div class="card">
+<h2><span class="num">3</span>Bestätigen</h2>
+<label class="check"><input type="checkbox" id="c1"><span>Ich habe den Dienstleistungsvertrag mit den Anlagen 1 bis 4 (einschließlich Vertrag zur Auftragsverarbeitung) gelesen und bin damit einverstanden.</span></label>
+<label class="check"><input type="checkbox" id="c2"><span>Mir ist bekannt: <strong>Alle Arbeitsergebnisse sind Entwürfe</strong>, und es wird nur erledigt, was ich konkret beauftrage. Posteingang und Fristen überwache ich selbst. Ich prüfe jeden Entwurf vor der Verwendung und trage für Unterschrift und Versand die Verantwortung (§ 1, § 2, § 7).</span></label>
+<label class="check"><input type="checkbox" id="c3"><span>Ich schließe den Vertrag als Unternehmer im Rahmen meiner beruflichen Tätigkeit als rechtliche(r) Berufsbetreuer(in).</span></label>
+<label class="check"><input type="checkbox" id="c4"><span>Die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.</span></label>
+</div>
+
+<div class="card">
+<h2><span class="num">4</span>Unterschreiben</h2>
+<div class="grid" style="margin-bottom:12px">
+<div><label for="f-ort">Ort *</label><input type="text" id="f-ort" autocomplete="address-level2" required></div>
+<div><label>Datum</label><input type="text" id="f-datum" readonly></div>
+</div>
+<label>Unterschrift *</label>
+<div class="sigwrap"><canvas id="sig" aria-label="Unterschriftsfeld"></canvas><div class="sigline"></div><div class="sighint" id="sighint">Hier mit Finger oder Maus unterschreiben</div></div>
+<div class="tools"><button type="button" class="btn light" id="sigclear">Unterschrift löschen</button></div>
+<input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<p class="note">Mit Klick auf „Verbindlich unterzeichnen“ geben Sie Ihr Vertragsangebot ab. Der Vertrag kommt zustande, sobald ich die Annahme per E-Mail bestätige (§ 9).</p>
+<button type="submit" class="btn" id="submit">Verbindlich unterzeichnen</button>
+<div class="status" id="status" role="status"></div>
+</div>
+</form>
+</div>
+
+<div class="card done" id="done">
+<h1>Vielen Dank – Ihr Vertrag ist unterzeichnet.</h1>
+<p id="doneText"></p>
+<div class="tools"><button type="button" class="btn" id="again">PDF erneut herunterladen</button><a class="btn light" href="index.html">Zur Startseite</a></div>
+<p class="note" id="doneHash"></p>
+</div>
+
+</div></main>
+<footer><div class="wrap">© 2026 Betreuerentlastung · Peter Luft · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div></footer>
+
+<script src="js/pdfmake.min.js"></script>
+<script src="js/vfs_fonts.js"></script>
+<script>
+(function(){
+'use strict';
+var CONTRACT = [{"t": "h2", "x": "Dienstleistungsvertrag"}, {"t": "p", "r": [["Fassung 1.4 vom 20.12.2026", false]]}, {"t": "p", "r": [["zwischen", false]]}, {"t": "p", "r": [["«name»", true], [", «buero», rechtliche(r) Berufsbetreuer(in), «anschrift», E-Mail «email» – nachfolgend „Kunde“ –", false]]}, {"t": "p", "r": [["und", false]]}, {"t": "p", "r": [["Peter Luft, Betreuerentlastung", true], [", Näherstiller Str. 107, 98574 Schmalkalden, info@betreuerentlastung.de, Tel. 0176 63720789 – nachfolgend „Auftragnehmer“ –", false]]}, {"t": "h3", "x": "§ 1 Gegenstand"}, {"t": "ol", "i": [[["Der Auftragnehmer unterstützt den Kunden bei der Büroarbeit seiner rechtlichen Betreuungen. Er bereitet Unterlagen, Entwürfe und Schreiben so weit vor, dass der Kunde sie prüfen, unterschreiben und selbst versenden kann.", false]], [["Der Auftragnehmer wird nur auf konkreten Auftrag des Kunden tätig, der die gewünschte Leistung und die betroffene Akte benennt. Eine Sichtung des Posteingangs, eine Überwachung von Fristen oder eine sonstige laufende Betreuung der Akten schuldet er nicht, auch nicht im Abo.", false]], [["Der Umfang ergibt sich aus dem gewählten Paket und Anlage 4.", false]], [["Gewähltes Paket: ", false], ["«paket»", true], ["; Anzahl Akten zu Vertragsbeginn: ", false], ["«akten»", true], [", davon mit Vermögenssorge: ", false], ["«aktenvs»", true], [".", false]], [["Der Vertrag ist ein Dienstvertrag (§§ 611 ff. BGB). Der Auftragnehmer schuldet die sorgfältige Erledigung der übertragenen Aufgaben, keinen bestimmten Erfolg, insbesondere nicht die Bewilligung eines Antrags oder die Annahme eines Berichts durch das Gericht.", false]]]}, {"t": "h3", "x": "§ 2 Entwurfsvorbehalt und Verantwortung des Kunden"}, {"t": "ol", "i": [[["Alle Arbeitsergebnisse des Auftragnehmers sind Entwürfe.", true], [" Sie werden erst durch Prüfung, Freigabe und Verwendung durch den Kunden zu dessen Erklärungen.", false]], [["Der Kunde prüft jeden Entwurf vor der Verwendung vollständig", true], [" auf Richtigkeit, Vollständigkeit und Eignung für den Einzelfall, insbesondere Beträge, Daten, Fristen, Empfänger und rechtliche Wertungen. Mit Unterschrift, Freigabe oder Versand übernimmt der Kunde den Inhalt als eigene Erklärung und trägt dafür die alleinige Verantwortung.", false]], [["Der Kunde bleibt der vom Betreuungsgericht bestellte Betreuer. Persönlicher Kontakt zu den Betreuten, Entscheidungen, Unterschriften, Anträge im eigenen Namen, der Versand an Gerichte und Behörden sowie die Sichtung des Posteingangs und die Überwachung und Einhaltung aller gerichtlichen und behördlichen Fristen bleiben ausschließlich beim Kunden. Der Auftragnehmer prüft eingereichte Unterlagen nur im Rahmen des jeweiligen Auftrags.", false]], [["Der Auftragnehmer erbringt Schreib-, Rechen- und Organisationsarbeiten nach Vorgaben des Kunden. Er erbringt keine Rechtsdienstleistung und keine Rechts- oder Steuerberatung und prüft keine Rechtsfragen im Einzelfall. Ob, wann und mit welchem Inhalt ein Antrag gestellt, ein Rechtsbehelf eingelegt oder eine Erklärung abgegeben wird, entscheidet der Kunde.", false]], [["Der Auftragnehmer setzt zur Auswertung von Unterlagen und zur Erstellung von Entwürfen KI-gestützte Software ein (Anlage 3). KI-Ergebnisse können Fehler enthalten; auch deshalb gilt die Prüfpflicht nach Absatz 2.", false]], [["Der Auftragnehmer handelt nicht gegenüber Dritten im Namen des Kunden oder der Betreuten, außer der Kunde erteilt dazu im Einzelfall eine Weisung in Textform (z. B. Anforderung von Unterlagen bei einer Stelle).", false]], [["Energiekosten-Check: Nur auf ausdrücklichen Auftrag des Kunden für die einzelne Akte vergleicht der Auftragnehmer Strom- und Gastarife und legt die Angebote mit Preis, Laufzeit und Kündigungsfrist offen. Der Auftragnehmer ist Vertriebspartner von Energieanbietern und erhält bei einem Abschluss eine Provision; dem Betreuten entstehen dadurch keine zusätzlichen Gebühren. Auswahl und Abschluss trifft der Kunde als Vertreter des Betreuten. Für den gewählten Abschluss übermittelt der Auftragnehmer auf Weisung des Kunden die nötigen Daten an den Anbieter und dessen Vertriebsplattform.", false]], [["Versand per Fax oder Brief: Auf Auftrag übermittelt der Auftragnehmer als Bote ein vom Kunden unterschriebenes Schreiben über den Dienst Simplefax (Anlage 3) per Fax oder als Brief an den vom Kunden genannten Empfänger; auf Wunsch versendet er so auch Ausdrucke digitaler Unterlagen an den Kunden. Inhalt, Empfänger, Faxnummer bzw. Anschrift und die Wahrung von Fristen verantwortet der Kunde. Faxaufträge, die werktags bis 12 Uhr eingehen, werden am selben Werktag versandt; der Sendebericht wird in der Akte abgelegt. Briefe werden schwarz-weiß gedruckt und als Standardbrief der Deutschen Post zugestellt, in der Regel am übernächsten Werktag nach Einlieferung; ein Zugangsnachweis entsteht dabei nicht. Für fristgebundene Schreiben ist deshalb der Faxversand zu wählen. Das Risiko von Verzögerungen, Verlust oder Übertragungsfehlern außerhalb des Einflussbereichs des Auftragnehmers, auch bei Simplefax und der Deutschen Post, trägt der Kunde; fristwahrende Schreiben soll er nicht erst am letzten Tag der Frist beauftragen.", false]]]}, {"t": "h3", "x": "§ 3 Mitwirkung des Kunden"}, {"t": "ol", "i": [[["Der Kunde erteilt Aufträge und übermittelt Unterlagen digital über den Upload-Link, den gemeinsamen Aktenordner oder per E-Mail an eingang@betreuerentlastung.de. Jeder Auftrag nennt den Betreuten, die gewünschte Leistung und eine etwaige Frist.", false]], [["Der Kunde liefert Unterlagen vollständig und rechtzeitig, für Rechnungslegung und Jahresbericht spätestens 14 Tage vor der gerichtlichen Frist.", false]], [["Der Kunde teilt neue und beendete Betreuungen, geänderte Aufgabenkreise und laufende Fristen unverzüglich mit.", false]], [["Der Kunde stellt sicher, dass er die Unterlagen im Rahmen seines Aufgabenkreises an den Auftragnehmer weitergeben darf.", false]], [["Papierunterlagen sendet der Kunde nur nach Absprache und nur, soweit er sie nicht mehr im Original benötigt, am besten als Kopie. Mit der Übersendung willigt er ein, dass der Auftragnehmer sie nach der Digitalisierung sofort datenschutzgerecht vernichtet; eine Rücksendung findet nicht statt. Nicht geschickt werden dürfen insbesondere: Betreuerausweis, Personalausweise und Pässe, Geburts-, Heirats- und Sterbeurkunden, Testamente, Vorsorgevollmachten und Patientenverfügungen, notarielle Urkunden, Sparbücher und Wertpapierurkunden, Fahrzeugbriefe (Zulassungsbescheinigung Teil II), Versicherungsscheine, Vollstreckungstitel sowie Belege, die Gericht oder Behörde im Original verlangen. Erkennt der Auftragnehmer ein solches Original, vernichtet er es nicht, sondern sendet es gegen den Aufpreis nach Anlage 4 zurück. Die Digitalisierung wird nach Anlage 4 berechnet. Ergebnisse liefert der Auftragnehmer digital, auf Wunsch als Ausdruck per Briefversand nach § 2 Abs. 8.", false]]]}, {"t": "h3", "x": "§ 4 Bearbeitungszeiten"}, {"t": "p", "r": [["Ab Eingang des Auftrags mit vollständigen Unterlagen gelten werktags (Mo–Fr, außer gesetzliche Feiertage in Thüringen) folgende Richtwerte:", false]]}, {"t": "table", "rows": [[[["Leistung", false]], [["Richtwert", false]]], [[["Anschreiben und Anforderungen", false]], [["innerhalb von 1 Werktag", false]]], [[["Anträge und Vergütungsanträge", false]], [["innerhalb von 2 Werktagen", false]]], [[["Rechnungslegung, Jahresbericht, Vermögensverzeichnis", false]], [["innerhalb von 3–5 Werktagen", false]]]]}, {"t": "p", "r": [["Die Richtwerte sind keine zugesicherten Fristen. Eilige Vorgänge kennzeichnet der Kunde ausdrücklich. Urlaubszeiten kündigt der Auftragnehmer mindestens 2 Wochen vorher an und zieht fällige Arbeiten vor oder benennt eine Vertretung.", false]]}, {"t": "h3", "x": "§ 5 Vergütung"}, {"t": "ol", "i": [[["Die Vergütung richtet sich nach Anlage 4. Abos werden je Akte und Monat berechnet, Einzelaufträge je Leistung.", false]], [["Maßgeblich ist die Zahl der Akten am 1. des Monats. Neue und beendete Betreuungen werden ab dem Folgemonat berücksichtigt.", false]], [["Abos werden monatlich im Voraus, Einzelaufträge nach Erledigung in Rechnung gestellt. Zahlungsziel: 14 Tage.", false]], [["Der Auftragnehmer ist Kleinunternehmer. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet; die Preise sind Endpreise. Entfällt die Kleinunternehmerregelung, kommt die gesetzliche Umsatzsteuer hinzu. Der Auftragnehmer teilt dies unverzüglich in Textform mit; der Kunde kann den Vertrag dann mit einer Frist von 2 Wochen kündigen.", false]], [["Preisänderungen kündigt der Auftragnehmer mindestens 2 Monate vorher in Textform an; der Kunde kann dann zum Änderungszeitpunkt kündigen.", false]]]}, {"t": "h3", "x": "§ 6 Laufzeit und Kündigung"}, {"t": "ol", "i": [[["Der Vertrag beginnt am «beginn». Abos laufen zunächst 12 Monate und verlängern sich danach auf unbestimmte Zeit; dann sind sie mit einer Frist von einem Monat zum Monatsende kündbar. Einzelaufträge enden mit ihrer Erledigung.", false]], [["Im ersten Vertragsmonat (Kennenlernmonat) kann der Kunde das Abo mit einer Frist von einer Woche zum Ende dieses Monats kündigen.", false]], [["Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt, insbesondere bei Zahlungsverzug von mehr als zwei Monatsbeträgen.", false]], [["Bei Vertragsende gibt der Auftragnehmer alle Unterlagen nach Anlage 1 zurück und löscht seine Kopien.", false]]]}, {"t": "h3", "x": "§ 7 Haftung"}, {"t": "ol", "i": [[["Die Haftung des Auftragnehmers ist ausgeschlossen, soweit in den folgenden Absätzen nichts anderes bestimmt ist.", false]], [["Der Auftragnehmer haftet insbesondere nicht für Schäden, die darauf beruhen, dass der Kunde einen Entwurf nicht oder nicht ausreichend geprüft hat, eine Leistung nicht oder nicht rechtzeitig beauftragt hat, Unterlagen unvollständig, fehlerhaft oder verspätet geliefert hat oder Fristen nicht selbst überwacht hat.", false]], [["Bei leichter Fahrlässigkeit haftet der Auftragnehmer nur bei Verletzung einer wesentlichen Vertragspflicht. Wesentlich ist eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf. Die Haftung ist dann auf den vertragstypischen, vorhersehbaren Schaden begrenzt, höchstens 10.000 € je Schadensfall.", false]], [["Die vorstehenden Ausschlüsse und Begrenzungen gelten nicht bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit und soweit eine Haftung gesetzlich zwingend ist.", false]], [["Ansprüche des Kunden wegen leicht fahrlässiger Pflichtverletzungen verjähren in einem Jahr ab dem gesetzlichen Verjährungsbeginn.", false]], [["Der Kunde stellt den Auftragnehmer von Ansprüchen Dritter, insbesondere der Betreuten, frei, soweit diese darauf beruhen, dass der Kunde seine Pflichten aus § 2 oder § 3 verletzt hat.", false]], [["Diese Regeln gelten auch zugunsten der Personen, die der Auftragnehmer einsetzt.", false]]]}, {"t": "h3", "x": "§ 8 Verschwiegenheit"}, {"t": "ol", "i": [[["Der Auftragnehmer verpflichtet sich zur Verschwiegenheit über alle Informationen zu den Betreuten und zum Kunden, auch nach Vertragsende.", false]], [["Personen, die er einsetzt, verpflichtet er vorher schriftlich ebenso.", false]], [["Soweit der Kunde einer gesetzlichen Schweigepflicht unterliegt (z. B. nach § 203 StGB), verpflichtet er den Auftragnehmer hiermit zur Geheimhaltung. Der Auftragnehmer nimmt zur Kenntnis, dass er sich bei unbefugter Offenbarung fremder Geheimnisse nach § 203 Abs. 4 StGB strafbar machen kann.", false]]]}, {"t": "h3", "x": "§ 9 Vertragsschluss und Schlussbestimmungen"}, {"t": "ol", "i": [[["Der Kunde unterzeichnet diesen Vertrag elektronisch auf betreuerentlastung.de. Der Vertrag kommt zustande, wenn der Auftragnehmer die Annahme in Textform bestätigt, in der Regel per E-Mail mit dem gegengezeichneten Vertrag.", false]], [["Die elektronische Unterzeichnung genügt für diesen Vertrag und alle Anlagen. Für Anlage 1 gilt Art. 28 Abs. 9 DSGVO (Abschluss in elektronischem Format).", false]], [["Die Anlagen 1 bis 4 sind Bestandteil dieses Vertrags. Bei Widersprüchen in Datenschutzfragen geht Anlage 1 vor.", false]], [["Änderungen bedürfen der Textform.", false]], [["Ist eine Bestimmung unwirksam, bleibt der Vertrag im Übrigen wirksam.", false]], [["Es gilt deutsches Recht.", false]]]}, {"t": "h2", "x": "Anlage 1: Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO"}, {"t": "p", "r": [["Der Kunde ist Verantwortlicher. Der Auftragnehmer verarbeitet personenbezogene Daten ausschließlich in seinem Auftrag und nach seinen Weisungen.", false]]}, {"t": "h3", "x": "1. Gegenstand, Dauer, Art und Zweck"}, {"t": "table", "rows": [[[["Punkt", false]], [["Inhalt", false]]], [[["Gegenstand", false]], [["Büro- und Schreibarbeiten für rechtliche Betreuungen nach dem Dienstleistungsvertrag", false]]], [[["Dauer", false]], [["Laufzeit des Dienstleistungsvertrags", false]]], [[["Art der Verarbeitung", false]], [["Empfangen, Speichern, Ordnen, Auswerten (auch KI-gestützt), Erstellen von Entwürfen, Rückgabe, Löschung", false]]], [[["Zweck", false]], [["Vorbereitung von Rechnungslegungen, Berichten, Anträgen und Schreiben im Auftrag des Kunden", false]]], [[["Betroffene", false]], [["Betreute, deren Angehörige und Kontaktpersonen, Ansprechpartner bei Behörden, Banken, Einrichtungen, Vermietern", false]]], [[["Datenarten", false]], [["Stammdaten, Kontaktdaten, Konto- und Vermögensdaten, Einkommens- und Sozialleistungsdaten, Schriftverkehr, Gerichts- und Behördenvorgänge", false]]], [[["Besondere Kategorien (Art. 9 DSGVO)", false]], [["Gesundheitsdaten, Angaben zu Pflegegrad und Behinderung, soweit in den Unterlagen enthalten", false]]], [[["Ort der Verarbeitung", false]], [["EU (Microsoft 365); für die KI-gestützte Auswertung auch USA nach Nr. 6", false]]]]}, {"t": "h3", "x": "2. Weisungen"}, {"t": "p", "r": [["Der Auftragnehmer verarbeitet Daten nur auf dokumentierte Weisung des Kunden, auch bei Übermittlungen in Drittländer. Der Vertrag und Aufträge in Textform gelten als Weisung. Hält der Auftragnehmer eine Weisung für rechtswidrig, teilt er das unverzüglich mit.", false]]}, {"t": "h3", "x": "3. Vertraulichkeit und Zweckbindung"}, {"t": "p", "r": [["Alle Personen, die beim Auftragnehmer Zugang zu den Daten haben, sind schriftlich zur Vertraulichkeit verpflichtet. Daten werden nicht für eigene Zwecke genutzt, insbesondere nicht für Werbung und nicht zum Training von KI-Modellen. Der Energiekosten-Check erfolgt nur nach § 2 Abs. 7 des Vertrags.", false]]}, {"t": "h3", "x": "4. Sicherheit der Verarbeitung"}, {"t": "p", "r": [["Der Auftragnehmer trifft die technischen und organisatorischen Maßnahmen nach Art. 32 DSGVO aus Anlage 2 und passt sie dem Stand der Technik an, ohne das Schutzniveau zu senken.", false]]}, {"t": "h3", "x": "5. Unterauftragsverarbeiter"}, {"t": "p", "r": [["Der Kunde stimmt den Unterauftragsverarbeitern aus Anlage 3 zu. Der Auftragnehmer verpflichtet sie vertraglich auf dieselben Datenschutzpflichten (Art. 28 Abs. 4 DSGVO). Neue oder geänderte Unterauftragsverarbeiter kündigt er mindestens 4 Wochen vorher in Textform an. Der Kunde kann aus wichtigem datenschutzrechtlichem Grund widersprechen und den Vertrag dann zum Änderungszeitpunkt kündigen.", false]]}, {"t": "h3", "x": "6. KI-Einsatz und Übermittlung in Drittländer"}, {"t": "p", "r": [["Der Auftragnehmer nutzt den KI-Dienst aus Anlage 3 ausschließlich in einem geschäftlichen Tarif, für den ein Auftragsverarbeitungsvertrag des Anbieters gilt und in dem Eingaben nicht zum Training von KI-Modellen verwendet werden. Er gibt nur die Daten ein, die für die jeweilige Aufgabe nötig sind. Der Anbieter kann Daten in den USA verarbeiten. Diese Übermittlung ist durch die EU-Standardvertragsklauseln im Auftragsverarbeitungsvertrag des Anbieters abgesichert (Art. 46 DSGVO).", false]]}, {"t": "h3", "x": "7. Unterstützung des Kunden"}, {"t": "p", "r": [["Der Auftragnehmer unterstützt den Kunden bei Anfragen Betroffener (Art. 15–22 DSGVO), bei Datenschutz-Folgenabschätzungen und bei Meldungen an die Aufsichtsbehörde. Eine Verletzung des Schutzes personenbezogener Daten meldet er unverzüglich, spätestens innerhalb von 24 Stunden nach Kenntnis.", false]]}, {"t": "h3", "x": "8. Rückgabe und Löschung"}, {"t": "p", "r": [["Nach Ende der Leistung oder auf Weisung gibt der Auftragnehmer alle Daten zurück und löscht seine Kopien innerhalb von 30 Tagen, einschließlich Papierkorb. Beim KI-Dienst gelten die Löschfristen aus dem Vertrag des Anbieters. Eigene Aufbewahrungspflichten (z. B. für Rechnungen an den Kunden) bleiben unberührt. Die Löschung wird auf Anfrage in Textform bestätigt.", false]]}, {"t": "h3", "x": "9. Nachweise und Kontrollen"}, {"t": "p", "r": [["Der Auftragnehmer stellt alle Informationen zum Nachweis dieser Pflichten bereit und ermöglicht nach vorheriger Abstimmung Überprüfungen durch den Kunden oder einen von ihm beauftragten, zur Verschwiegenheit verpflichteten Prüfer.", false]]}, {"t": "h3", "x": "10. Haftung"}, {"t": "p", "r": [["Für die Haftung gilt Art. 82 DSGVO. Im Übrigen gilt § 7 des Dienstleistungsvertrags.", false]]}, {"t": "h2", "x": "Anlage 2: Technische und organisatorische Maßnahmen"}, {"t": "table", "rows": [[[["Bereich", false]], [["Maßnahme", false]]], [[["Zugang zu Systemen", false]], [["Microsoft-365-Konto mit Zwei-Faktor-Anmeldung; Geräte mit Passwort oder PIN und automatischer Sperre", false]]], [[["Verschlüsselung", false]], [["Datenträger der Arbeitsgeräte verschlüsselt; Übertragung nur verschlüsselt (HTTPS, TLS)", false]]], [[["Speicherort", false]], [["Kundendaten in Microsoft 365 (OneDrive, SharePoint, Exchange) in EU-Rechenzentren; keine Kopien auf USB-Sticks oder privaten Diensten", false]]], [[["KI-Dienst", false]], [["Nur geschäftlicher Tarif mit Auftragsverarbeitungsvertrag; kein Training mit Eingaben; Zwei-Faktor-Anmeldung; nur aufgabenbezogene Daten", false]]], [[["Trennung", false]], [["Je Kunde ein eigener Ordner; Daten verschiedener Kunden und des eigenen Betreuungsbüros werden nicht vermischt", false]]], [[["Berechtigungen", false]], [["Zugriff nur für den Auftragnehmer; Freigaben an Kunden nur auf deren eigene Ordner; Upload-Links nur zum Hochladen, nicht zum Lesen", false]]], [[["Papier", false]], [["Papierunterlagen bis zur Digitalisierung verschlossen aufbewahrt und danach sofort datenschutzgerecht vernichtet (Schutzklasse P-4); erkannte Originale werden zurückgesandt", false]]], [[["Verfügbarkeit", false]], [["Versionierung und Papierkorb von Microsoft 365 (Wiederherstellung bis zu 93 Tage)", false]]], [[["Löschung", false]], [["Löschung nach Vertragsende innerhalb von 30 Tagen einschließlich Papierkorb, Bestätigung auf Anfrage", false]]], [[["Organisation", false]], [["Schriftliche Verschwiegenheitsverpflichtung aller Beteiligten; Verzeichnis der Verarbeitungstätigkeiten", false]]], [[["Vorfälle", false]], [["Meldung an den Kunden innerhalb von 24 Stunden; Dokumentation jedes Vorfalls", false]]]]}, {"t": "h2", "x": "Anlage 3: Unterauftragsverarbeiter"}, {"t": "table", "rows": [[[["Dienst", false]], [["Anbieter", false]], [["Zweck", false]], [["Ort der Verarbeitung", false]]], [[["Microsoft 365 (OneDrive, SharePoint, Exchange Online)", false]], [["Microsoft Ireland Operations Ltd., Dublin, Irland", false]], [["Speicherung, Austausch und E-Mail", false]], [["EU-Rechenzentren", false]]], [[["Simplefax (Fax- und Briefversand)", false]], [["Betreiber von simple-fax.de", false]], [["Übermittlung beauftragter Faxe, Druck und Versand beauftragter Briefe", false]], [["Deutschland", false]]], [[["Claude, geschäftlicher Tarif (Team, Enterprise oder API)", false]], [["Anthropic Ireland, Limited, Dublin, Irland", false]], [["Auswertung von Unterlagen, Erstellung von Entwürfen", false]], [["auch USA; abgesichert durch EU-Standardvertragsklauseln", false]]]]}, {"t": "p", "r": [["Keine Daten von Betreuten verarbeiten: IONOS (Domain), GitHub (Website), Web3Forms (Anfrageformular und Vertragsunterzeichnung, nur Daten des Kunden).", false]]}, {"t": "h2", "x": "Anlage 4: Leistungsumfang und Preisliste"}, {"t": "p", "r": [["Stand: Dezember 2026. Alle Preise sind Endpreise; gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Abos gelten ab 10 Akten, Preise je Akte und Monat. Im Abo sind die genannten Leistungen ohne Zusatzkosten enthalten, soweit der Kunde sie im Einzelfall beauftragt (§ 1 Abs. 2).", false]]}, {"t": "h3", "x": "Abos"}, {"t": "table", "rows": [[[["Paket", false]], [["Preis je Akte/Monat", false]], [["Enthalten", false]]], [[["Abo Rundum", false]], [["29 € (mit oder ohne Vermögenssorge)", false]], [["Rechnungslegung, Jahresbericht, Vermögensverzeichnis, Vergütungsanträge, Anträge (z. B. Grundsicherung, Weiterbewilligung, Hilfe zur Pflege), Anschreiben und Anforderungen an Kassen, Rentenversicherung und Heime, Bestellungsanzeigen und Abschlussmitteilungen, Stammblatt je Akte, Energiekosten-Check auf Wunsch", false]]], [[["Abo Basis mit Vermögenssorge", false]], [["14 €", false]], [["Rechnungslegung, Jahresbericht, Vergütungsanträge", false]]], [[["Abo Basis ohne Vermögenssorge", false]], [["6 €", false]], [["Jahresbericht, Vergütungsanträge", false]]]]}, {"t": "h3", "x": "Einzelleistungen"}, {"t": "table", "rows": [[[["Leistung", false]], [["Preis", false]]], [[["Rechnungslegung (1 Konto)", false]], [["89 €, je weiteres Konto 15 €", false]]], [[["Jahresbericht", false]], [["49 €", false]]], [[["Paket Rechnungslegung + Jahresbericht", false]], [["119 €", false]]], [[["Vermögensverzeichnis", false]], [["89 €", false]]], [[["Antrag (z. B. Grundsicherung, Weiterbewilligung)", false]], [["39 €", false]]], [[["Anschreiben / Anforderung", false]], [["15 €", false]]], [[["Vergütungsantrag", false]], [["15 €", false]]], [[["Fristversand per Fax mit Sendebericht", false]], [["2,99 € bis 2 Seiten, je weitere Seite 0,20 €", false]]], [[["Briefversand über Simplefax (auch Ausdrucke für den Kunden)", false]], [["3,99 € bis 2 Seiten, je weitere Seite 0,20 €", false]]], [[["Digitalisierung von Papierakten", false]], [["nach Umfang der Akte, Festpreis vorab in Textform", false]]], [[["Rücksendung versehentlich geschickter Originale", false]], [["20 € je Sendung", false]]]]}, {"t": "h3", "x": "Rabatte"}, {"t": "table", "rows": [[[["Rabatt", false]], [["Höhe", false]]], [[["Mengenrabatt ab 40 Akten", false]], [["5 %", false]]], [[["Mengenrabatt ab 60 Akten", false]], [["10 %", false]]], [[["Treuerabatt ab dem 2. Vertragsjahr", false]], [["5 %", false]]], [[["Empfehlung eines neuen Kunden", false]], [["je ein halber Monatsbetrag Gutschrift für beide", false]]], [[["Kennenlernmonat", false]], [["erster Monat 14,50 € statt 29 € je Akte (Abo Rundum)", false]]]]}, {"t": "p", "r": [["Mengen- und Treuerabatt werden addiert, zusammen höchstens 15 %. Kennenlernmonat und Empfehlungsgutschrift gelten zusätzlich.", false]]}, {"t": "h3", "x": "Nicht enthalten"}, {"t": "p", "r": [["Sichtung des Posteingangs, Fristenüberwachung, persönliche Kontakte zu Betreuten, Gerichtstermine, Entscheidungen, Unterschriften und Versand.", false]]}];
+var FASSUNG = '1.4 vom 20.12.2026';
+var PREVIEW = true; // Vorschau: Vertragsabschluss gesperrt, bis das Angebot startet
+var W3F_KEY = '0341754d-df9a-4d59-a2fe-c592b4325792';
+var $ = function(id){ return document.getElementById(id); };
+var PAKET = { rundum: 'Abo Rundum', basis: 'Abo Basis', einzel: 'Einzelaufträge nach Anlage 4' };
+
+function deDate(iso){ if(!iso) return ''; var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function nextMonthFirst(){ var d = new Date(); var y = d.getFullYear(), m = d.getMonth() + 2; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2,'0') + '-01'; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function euro(n){ return n.toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+
+$('f-beginn').value = nextMonthFirst();
+$('f-datum').value = new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' });
+
+function data(){
+  var paket = $('f-paket').value, einzel = paket === 'einzel';
+  return {
+    name: $('f-name').value.trim(), buero: $('f-buero').value.trim(), anschrift: $('f-anschrift').value.trim(),
+    email: $('f-email').value.trim(), tel: $('f-tel').value.trim(), paketKey: paket, paket: PAKET[paket],
+    akten: einzel ? 'entfällt' : String(parseInt($('f-akten').value, 10) || 0),
+    aktenvs: einzel ? 'entfällt' : String(parseInt($('f-aktenvs').value, 10) || 0),
+    beginn: deDate($('f-beginn').value), ort: $('f-ort').value.trim()
+  };
+}
+var LABEL = { name:'[Name, Vorname]', buero:'[Büro]', anschrift:'[Anschrift]', email:'[E-Mail]', paket:'[Paket]', akten:'[Zahl]', aktenvs:'[Zahl]', beginn:'[Datum]' };
+
+// Platzhalter in einem Textstück ersetzen. mode 'html' markiert Einsetzungen, 'text' liefert reinen Text.
+function fillText(t, d){
+  if (!d.buero) t = t.replace('«buero», ', '');
+  return t.replace(/«(\w+)»/g, function(_, k){ return d[k] || LABEL[k] || ''; });
+}
+function fillHtml(t, d){
+  if (!d.buero) t = t.replace('«buero», ', '');
+  var parts = t.split(/(«\w+»)/);
+  return parts.map(function(p){
+    var m = p.match(/^«(\w+)»$/);
+    return m ? '<mark>' + esc(d[m[1]] || LABEL[m[1]] || '') + '</mark>' : esc(p);
+  }).join('');
+}
+function runsHtml(r, d){ return r.map(function(x){ var h = fillHtml(x[0], d); return x[1] ? '<strong>' + h + '</strong>' : h; }).join(''); }
+function runsText(r, d){ return r.map(function(x){ return fillText(x[0], d); }).join(''); }
+
+function renderContract(){
+  var d = data(), h = [];
+  CONTRACT.forEach(function(b){
+    if (b.t === 'h2') h.push('<h2>' + esc(b.x) + '</h2>');
+    else if (b.t === 'h3') h.push('<h3>' + esc(b.x) + '</h3>');
+    else if (b.t === 'p') h.push('<p>' + runsHtml(b.r, d) + '</p>');
+    else if (b.t === 'ol') h.push('<ol>' + b.i.map(function(it){ return '<li>' + runsHtml(it, d) + '</li>'; }).join('') + '</ol>');
+    else if (b.t === 'table') h.push('<table>' + b.rows.map(function(row, i){ var tag = i ? 'td' : 'th'; return '<tr>' + row.map(function(c){ return '<' + tag + '>' + runsHtml(c, d) + '</' + tag + '>'; }).join('') + '</tr>'; }).join('') + '</table>');
+  });
+  $('contract').innerHTML = h.join('');
+}
+function contractPlainText(d){
+  var out = [];
+  CONTRACT.forEach(function(b){
+    if (b.t === 'h2' || b.t === 'h3') out.push(b.x);
+    else if (b.t === 'p') out.push(runsText(b.r, d));
+    else if (b.t === 'ol') b.i.forEach(function(it, i){ out.push((i + 1) + '. ' + runsText(it, d)); });
+    else if (b.t === 'table') b.rows.forEach(function(row){ out.push(row.map(function(c){ return runsText(c, d); }).join(' | ')); });
+  });
+  return out.join('\n');
+}
+
+function updatePrice(){
+  var d = data(), el = $('price'), n = parseInt($('f-akten').value, 10) || 0, vs = Math.min(parseInt($('f-aktenvs').value, 10) || 0, n);
+  document.querySelectorAll('.abo').forEach(function(x){ x.style.display = d.paketKey === 'einzel' ? 'none' : ''; });
+  if (d.paketKey === 'einzel') { el.innerHTML = 'Abrechnung je Leistung nach der Preisliste (Anlage 4), z. B. Rechnungslegung 89 €, Jahresbericht 49 €, beides zusammen 119 €.'; return; }
+  var brutto = d.paketKey === 'rundum' ? n * 29 : vs * 14 + (n - vs) * 6;
+  var rab = n >= 60 ? 10 : (n >= 40 ? 5 : 0);
+  var netto = Math.round(brutto * (100 - rab)) / 100;
+  var t = 'Monatlich: <strong>' + euro(netto) + '</strong>' + (rab ? ' (inkl. ' + rab + ' % Mengenrabatt, vorher ' + euro(brutto) + ')' : '');
+  if (d.paketKey === 'rundum') t += '<br>Im Kennenlernmonat: ' + euro(n * 14.5) + '.';
+  t += '<br><span class="note">Endpreise, keine Umsatzsteuer (Kleinunternehmer nach § 19 UStG). Abos ab 10 Akten.</span>';
+  el.innerHTML = t;
+}
+
+// ---------- Unterschriftsfeld ----------
+var canvas = $('sig'), ctx = canvas.getContext('2d'), strokes = [], cur = null, dpr = 1;
+function sizeCanvas(){
+  dpr = window.devicePixelRatio || 1;
+  var r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  redraw();
+}
+function drawStroke(s, c, scale){
+  c.lineWidth = 2.4 * scale; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#0b2a66';
+  var p = s;
+  if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * scale, p[0][1] * scale, 1.3 * scale, 0, 7); c.fillStyle = '#0b2a66'; c.fill(); return; }
+  c.beginPath(); c.moveTo(p[0][0] * scale, p[0][1] * scale);
+  for (var i = 1; i < p.length - 1; i++) {
+    var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2;
+    c.quadraticCurveTo(p[i][0] * scale, p[i][1] * scale, mx * scale, my * scale);
+  }
+  c.lineTo(p[p.length - 1][0] * scale, p[p.length - 1][1] * scale); c.stroke();
+}
+function redraw(){ ctx.clearRect(0, 0, canvas.width, canvas.height); strokes.forEach(function(s){ drawStroke(s, ctx, dpr); }); $('sighint').style.display = strokes.length ? 'none' : ''; }
+function pos(e){ var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+canvas.addEventListener('pointerdown', function(e){ e.preventDefault(); canvas.setPointerCapture(e.pointerId); $('status').className = 'status'; cur = [pos(e)]; strokes.push(cur); redraw(); });
+canvas.addEventListener('pointermove', function(e){ if (!cur) return; e.preventDefault(); cur.push(pos(e)); redraw(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(function(t){ canvas.addEventListener(t, function(){ cur = null; }); });
+$('sigclear').addEventListener('click', function(){ strokes = []; redraw(); });
+window.addEventListener('resize', sizeCanvas);
+sizeCanvas();
+
+function inkLength(){ var L = 0; strokes.forEach(function(s){ for (var i = 1; i < s.length; i++) L += Math.hypot(s[i][0] - s[i-1][0], s[i][1] - s[i-1][1]); }); return L; }
+function signaturePng(){
+  var minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
+  strokes.forEach(function(s){ s.forEach(function(p){ minx = Math.min(minx, p[0]); miny = Math.min(miny, p[1]); maxx = Math.max(maxx, p[0]); maxy = Math.max(maxy, p[1]); }); });
+  var pad = 6, w = maxx - minx + 2 * pad, h = maxy - miny + 2 * pad;
+  var scale = Math.min(2, 520 / w, 180 / h);
+  var c = document.createElement('canvas'); c.width = Math.ceil(w * scale); c.height = Math.ceil(h * scale);
+  var x = c.getContext('2d'); x.translate((pad - minx) * scale, (pad - miny) * scale);
+  strokes.forEach(function(s){ drawStroke(s, x, scale); });
+  return c.toDataURL('image/png');
+}
+
+// ---------- PDF ----------
+function pdfRuns(r, d){ return r.map(function(x){ return { text: fillText(x[0], d), bold: x[1] }; }); }
+function pdfDoc(d, sig){
+  var content = [
+    { text: 'betreuerentlastung.de', color: '#0a4db0', bold: true, fontSize: 11 },
+    { text: 'Dienstleistungsvertrag mit Vertrag zur Auftragsverarbeitung', style: 'title' }
+  ];
+  CONTRACT.forEach(function(b){
+    if (b.t === 'h2') content.push({ text: b.x, style: 'h2', pageBreak: /^Anlage/.test(b.x) ? 'before' : undefined });
+    else if (b.t === 'h3') content.push({ text: b.x, style: 'h3' });
+    else if (b.t === 'p') content.push({ text: pdfRuns(b.r, d), margin: [0, 2, 0, 4] });
+    else if (b.t === 'ol') content.push({ ol: b.i.map(function(it){ return { text: pdfRuns(it, d), margin: [0, 1, 0, 3] }; }), margin: [0, 2, 0, 4] });
+    else if (b.t === 'table') {
+      var cols = b.rows[0].length;
+      content.push({ table: { headerRows: 1, dontBreakRows: true, widths: cols === 2 ? ['32%', '*'] : Array(cols).fill('*'),
+        body: b.rows.map(function(row, i){ return row.map(function(c){ return { text: pdfRuns(c, d), bold: i === 0, fillColor: i === 0 ? '#eef3fa' : null }; }); }) },
+        layout: { hLineColor: '#c9d5e6', vLineColor: '#c9d5e6', paddingTop: function(){ return 3; }, paddingBottom: function(){ return 3; } }, margin: [0, 3, 0, 6], fontSize: 8.5 });
+    }
+  });
+  var left = [
+    { text: 'Kunde', bold: true, margin: [0, 0, 0, 4] },
+    { text: (d.ort || '[Ort]') + ', ' + (d.zeit || '[Datum, Uhrzeit]') },
+    sig ? { image: sig, fit: [210, 70], margin: [0, 6, 0, 2] } : { text: '\n\n\n[Unterschrift]', color: '#999' },
+    { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 220, y2: 0, lineWidth: 0.6, lineColor: '#555' }] },
+    { text: d.name || '[Name, Vorname]', margin: [0, 3, 0, 0] },
+    { text: sig ? 'elektronisch unterzeichnet' : 'Entwurf – noch nicht unterzeichnet', fontSize: 8, color: '#666' }
+  ];
+  var right = [
+    { text: 'Auftragnehmer', bold: true, margin: [0, 0, 0, 4] },
+    { text: 'Peter Luft, Betreuerentlastung' },
+    { text: '\nDie Gegenzeichnung erfolgt mit der Annahmebestätigung (§ 9 Abs. 1).', fontSize: 8.5, color: '#444' }
+  ];
+  content.push({ text: 'Unterzeichnung', style: 'h2', margin: [0, 18, 0, 6] });
+  content.push({ text: 'Die Unterschrift gilt für den Dienstleistungsvertrag und die Anlagen 1 bis 4.', margin: [0, 0, 0, 8] });
+  content.push({ columns: [{ width: '50%', stack: left }, { width: '50%', stack: right }], columnGap: 20, unbreakable: true });
+  if (d.hash) content.push({ text: 'Vertragsfassung ' + FASSUNG + ' · Prüfsumme (SHA-256): ' + d.hash, fontSize: 7, color: '#666', margin: [0, 14, 0, 0] });
+  return {
+    pageSize: 'A4', pageMargins: [48, 46, 48, 50], content: content,
+    defaultStyle: { font: 'Roboto', fontSize: 9.5, lineHeight: 1.18 },
+    styles: { title: { fontSize: 16, bold: true, margin: [0, 2, 0, 12] }, h2: { fontSize: 13, bold: true, color: '#062f73', margin: [0, 12, 0, 4] }, h3: { fontSize: 10.5, bold: true, margin: [0, 8, 0, 2] } },
+    footer: function(p, n){ return { text: 'Betreuerentlastung · Vertrag Fassung ' + FASSUNG + (d.name ? ' · ' + d.name : '') + ' · Seite ' + p + ' von ' + n, alignment: 'center', fontSize: 7.5, color: '#777', margin: [0, 18, 0, 0] }; },
+    info: { title: 'Vertrag Betreuerentlastung – ' + (d.name || 'Entwurf'), author: 'Betreuerentlastung', subject: 'Dienstleistungsvertrag mit Auftragsverarbeitung' }
+  };
+}
+function fileName(d){ return 'Vertrag_Betreuerentlastung_' + (d.name || 'Entwurf').replace(/[^A-Za-zÄÖÜäöüß0-9]+/g, '_') + '.pdf'; }
+
+async function sha256(s){
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+}
+
+// ---------- Prüfung und Absenden ----------
+function fail(msg, el){ var s = $('status'); s.className = 'status err'; s.textContent = msg; if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+function validate(d){
+  if (!d.name) return ['Bitte Vor- und Nachnamen eintragen.', $('f-name')];
+  if (!d.anschrift) return ['Bitte die Anschrift eintragen.', $('f-anschrift')];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ['Bitte eine gültige E-Mail-Adresse eintragen.', $('f-email')];
+  if (d.paketKey !== 'einzel') {
+    var n = parseInt(d.akten, 10), vs = parseInt(d.aktenvs, 10);
+    if (!(n >= 10)) return ['Abos gibt es ab 10 Akten. Bitte die Anzahl prüfen oder „Einzelaufträge“ wählen.', $('f-akten')];
+    if (!(vs >= 0) || vs > n) return ['Die Zahl der Akten mit Vermögenssorge darf nicht größer sein als die Gesamtzahl.', $('f-aktenvs')];
+  }
+  if (!$('f-beginn').value) return ['Bitte den Vertragsbeginn wählen.', $('f-beginn')];
+  for (var i = 1; i <= 4; i++) if (!$('c' + i).checked) return ['Bitte alle vier Bestätigungen ankreuzen.', $('c' + i)];
+  if (!d.ort) return ['Bitte den Ort eintragen.', $('f-ort')];
+  if (inkLength() < 40) return ['Bitte im Feld unterschreiben.', canvas];
+  return null;
+}
+
+var lastPdf = null;
+['f-name','f-buero','f-anschrift','f-email','f-paket','f-akten','f-aktenvs','f-beginn'].forEach(function(id){
+  $(id).addEventListener('input', function(){ renderContract(); updatePrice(); });
+});
+$('preview').addEventListener('click', function(){ var d = data(); pdfMake.createPdf(pdfDoc(d, null)).open(); });
+
+$('vf').addEventListener('submit', async function(e){
+  e.preventDefault();
+  $('status').className = 'status';
+  if (PREVIEW) { fail('Vorschau: Der Online-Vertragsabschluss ist erst ab Start des Angebots möglich. Der Starttermin steht noch nicht fest – schreiben Sie gern an info@betreuerentlastung.de, wir melden uns zum Start.'); return; }
+  var d = data(), v = validate(d);
+  if (v) { fail(v[0], v[1]); return; }
+  if ($('botcheck').checked) return;
+  var btn = $('submit'); btn.disabled = true; btn.textContent = 'Wird unterzeichnet …';
+  try {
+    var now = new Date();
+    d.zeit = now.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' }) + ', ' + now.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+    var sig = signaturePng();
+    var record = { fassung: FASSUNG, vertrag: contractPlainText(d), daten: d, zeitpunkt: now.toISOString(), unterschrift: sig };
+    d.hash = await sha256(JSON.stringify(record));
+    var pdf = pdfMake.createPdf(pdfDoc(d, sig));
+    lastPdf = { pdf: pdf, name: fileName(d) };
+    pdf.download(lastPdf.name);
+
+    var fields = {
+      access_key: W3F_KEY, subject: 'Vertrag unterzeichnet: ' + d.name + ' (' + d.paket + (d.paketKey === 'einzel' ? '' : ', ' + d.akten + ' Akten') + ')',
+      from_name: 'Betreuerentlastung Vertrag', name: d.name, email: d.email,
+      'Büro': d.buero || '–', 'Anschrift': d.anschrift, 'Telefon': d.tel || '–', 'Paket': d.paket,
+      'Akten gesamt': d.akten, 'davon mit Vermögenssorge': d.aktenvs, 'Vertragsbeginn': d.beginn,
+      'Ort': d.ort, 'Unterzeichnet am': d.zeit + ' (' + now.toISOString() + ')', 'Vertragsfassung': FASSUNG,
+      'Prüfsumme SHA-256': d.hash,
+      'Bestätigungen': 'Vertrag und Anlagen 1–4 gelesen und akzeptiert; Entwurfsvorbehalt, Tätigkeit nur auf Auftrag und eigene Fristenkontrolle bekannt; Abschluss als Unternehmer; Datenschutzerklärung zur Kenntnis genommen',
+      'Browser': navigator.userAgent, 'Unterschrift (PNG)': sig, botcheck: ''
+    };
+    var ok = await send(fields);
+    if (!ok) { delete fields['Unterschrift (PNG)']; fields['Hinweis'] = 'Unterschriftsbild zu groß für die Übermittlung – liegt im PDF des Kunden.'; ok = await send(fields); }
+    $('formArea').style.display = 'none';
+    $('done').classList.add('show');
+    $('doneText').innerHTML = ok
+      ? 'Ihr unterschriebener Vertrag wurde als PDF heruntergeladen. Ich habe Ihre Unterzeichnung erhalten und bestätige die Annahme mit dem gegengezeichneten Vertrag per E-Mail an <strong>' + esc(d.email) + '</strong>, in der Regel am selben oder nächsten Werktag.'
+      : 'Ihr unterschriebener Vertrag wurde als PDF heruntergeladen. Die automatische Übermittlung hat leider nicht geklappt – bitte senden Sie das PDF an <a href="mailto:info@betreuerentlastung.de">info@betreuerentlastung.de</a>.';
+    $('doneHash').textContent = 'Prüfsumme (SHA-256): ' + d.hash;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    console.error(err);
+    fail('Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an info@betreuerentlastung.de.');
+  } finally { btn.disabled = false; btn.textContent = 'Verbindlich unterzeichnen'; }
+});
+async function send(fields){
+  try {
+    var r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fields) });
+    var j = await r.json(); return !!j.success;
+  } catch (e) { return false; }
+}
+$('again').addEventListener('click', function(){ if (lastPdf) lastPdf.pdf.download(lastPdf.name); });
+
+renderContract(); updatePrice();
+if (PREVIEW) { $('submit').textContent = 'Vertragsabschluss ab Start möglich'; }
+})();
+</script>
+</body>
+</html>
