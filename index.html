@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Betreuerentlastung – Backoffice-Service für Berufsbetreuer</title>
-<meta name="description" content="Backoffice für rechtliche Berufsbetreuer: Rechnungslegung, Jahresbericht, Anträge und Anschreiben als prüffertige Entwürfe – Unterlagen per Handy-Foto. Von einem Berufsbetreuer für Berufsbetreuer. Erste Woche kostenlos.">
+<meta name="description" content="Backoffice für rechtliche Berufsbetreuer: Rechnungslegung, Jahresbericht, Anträge und Anschreiben als prüffertige Entwürfe – Unterlagen einfach einscannen. Von einem Berufsbetreuer für Berufsbetreuer. Erste Woche kostenlos.">
 <style>
 :root{--blue:#0a4db0;--blue-dark:#062f73;--blue-light:#2e7ae0;--orange:#c2410c;--orange-dark:#9a3412;--peach:#fdba74;--bg:#f4f7fb;--ink:#10192b;--muted:#4a5568;--line:#dfe7f2;--r:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -29,7 +29,7 @@ nav{display:flex;gap:20px;align-items:center}nav a{color:#dbeafe;text-decoration
 .video{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9}
 .video video{width:100%;height:100%;display:block;object-fit:cover}
 .video-cap{font-size:.85rem;color:#cfe0ff;margin-top:10px;text-align:center}
-.blick{margin-top:-30px;position:relative;z-index:2}
+.blick{margin-top:22px}
 .blick .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;box-shadow:0 10px 30px rgba(6,47,115,.08)}
 .tile b{display:block;font-size:1.45rem;color:var(--blue);line-height:1.2}.tile span{font-size:.92rem;color:var(--muted)}
@@ -74,20 +74,31 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 .note{font-size:.86rem;color:var(--muted)}
 @media(max-width:900px){.hero .wrap,.trustgrid,.contact .wrap,.calc{grid-template-columns:1fr}.blick .grid4,.grid{grid-template-columns:1fr 1fr}.grid3,.steps,.prices{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero h1{font-size:2rem}.blick{margin-top:20px}}
 @media(max-width:520px){.blick .grid4,.grid,.grid2{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+.refs{background:#fff;padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.refs .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.refs h2{margin:0;font-size:1.55rem}.refs .stand{font-size:.85rem;color:var(--muted)}
+.refgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ref{background:var(--bg);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.ref b{display:block;font-size:2.1rem;line-height:1.1;color:var(--orange);font-variant-numeric:tabular-nums}
+.ref span{font-size:.9rem;color:var(--ink)}
+.refrow{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.reel{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:460px}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.refgrid{grid-template-columns:1fr 1fr}.refrow{grid-template-columns:1fr}.reel{max-width:300px;margin:0 auto}}
 </style>
 </head>
 <body>
 <div id="vorschau-banner" style="background:#fff7ed;border-bottom:2px solid #c2410c;color:#7c2d12;padding:9px 16px;text-align:center;font-size:.92rem;line-height:1.4"><strong>Vorschau – Angebot im Aufbau.</strong> Der Starttermin steht noch nicht fest. Alle Angaben und Preise unter Vorbehalt.</div>
 <header><div class="wrap">
 <a class="logo" href="#">betreuer<span>entlastung</span>.de</a>
-<nav><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="ausprobieren.html">Ausprobieren</a><a href="vorlagen.html">Gratis-Vorlagen</a><a href="#fragen">Fragen</a><a class="btn sm" href="#kontakt">Kontakt</a></nav>
+<nav><a href="#referenzen">Referenzen</a><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="ausprobieren.html">Ausprobieren</a><a href="vorlagen.html">Gratis-Vorlagen</a><a href="#fragen">Fragen</a><a class="btn sm" href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
 <div>
 <div class="kicker">Für rechtliche Berufsbetreuer · bundesweit · komplett digital</div>
 <h1>Sie kümmern sich um Menschen.<br><em>Wir um den Schreibkram.</em></h1>
-<p class="sub">Rechnungslegung, Jahresbericht, Anträge und Anschreiben – prüffertig vorbereitet von einem Berufsbetreuer. Unterlagen per Handy-Foto schicken, Entwurf zurückbekommen, prüfen, unterschreiben.</p>
+<p class="sub">Rechnungslegung, Jahresbericht, Anträge und Anschreiben – prüffertig vorbereitet von einem Berufsbetreuer. Unterlagen einscannen und schicken, Entwurf zurückbekommen, prüfen, unterschreiben.</p>
 <div class="cta"><a class="btn" href="ausprobieren.html">Kostenlos ausprobieren</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
 <div class="trust"><span>von einem aktiven Berufsbetreuer</span><span>AV-Vertrag &amp; § 203 StGB</span><span>Daten in der EU</span></div>
 </div>
@@ -97,6 +108,25 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 </div>
 </div></section>
 
+
+<section class="refs" id="referenzen"><div class="wrap">
+<div class="head"><div><div class="kicker" style="color:var(--orange)">Referenzen aus der eigenen Praxis</div><h2>Echte Akten, echte Ergebnisse</h2></div><div class="stand">Stand: <span id="ref-stand">20.12.2026</span> · wird laufend aktualisiert</div></div>
+<div class="refrow">
+<div><div class="refgrid" id="refgrid"><div class="ref"><b data-id="rl">32</b><span>Rechnungslegungen erstellt</span></div><div class="ref"><b data-id="jb">27</b><span>Jahresberichte erstellt</span></div><div class="ref"><b data-id="vv">23</b><span>Vermögensverzeichnisse und Anfangsberichte</span></div><div class="ref"><b data-id="gericht">9</b><span>vom Gericht geprüft, anerkannt oder bestätigt</span></div><div class="ref"><b data-id="hzp">6</b><span>Bewilligungen Hilfe zur Pflege (10 Anträge)</span></div><div class="ref"><b data-id="sozial">28</b><span>Sozialleistungen bewilligt (Grundsicherung, Bürgergeld, Wohngeld …)</span></div><div class="ref"><b data-id="pflege">11</b><span>Pflegegrade und Pflegeleistungen bewilligt</span></div><div class="ref"><b data-id="widerspruch">3</b><span>Widersprüche erfolgreich (abgeholfen)</span></div></div>
+<p class="note" style="margin-top:12px" id="ref-hinweis">Zahlen aus der eigenen Betreuungspraxis seit 2025, belegt durch Bescheide und Gerichtsschreiben in den Akten. Anonymisiert, ohne Namen. Dazu: 2 Unstimmigkeiten in Gerichtsschreiben aufgedeckt und geklärt.</p></div>
+<div class="reel"><video controls preload="metadata" playsinline poster="video/referenzen-reel-poster.jpg"><source src="video/referenzen-reel.mp4" type="video/mp4"></video></div>
+</div>
+</div></section>
+<script>
+fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const m={}; d.kennzahlen.forEach(k=>m[k.id]=k);
+ document.querySelectorAll('#refgrid b[data-id]').forEach(b=>{const k=m[b.dataset.id]; if(k){b.textContent=k.wert+(k.plus?'+':''); b.nextElementSibling.textContent=k.label;}});
+ const st=d.stand.split('-'); document.getElementById('ref-stand').textContent=st[2]+'.'+st[1]+'.'+st[0];
+ const f=m.fehler; document.getElementById('ref-hinweis').textContent=d.hinweis+(f?' Dazu: '+f.wert+' Unstimmigkeiten in Gerichtsschreiben aufgedeckt und geklärt.':'');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return; io.disconnect(); document.querySelectorAll('#refgrid b').forEach(b=>{const z=parseInt(b.textContent);let i=0;const t=setInterval(()=>{i++;b.textContent=Math.round(z*i/30);if(i>=30)clearInterval(t);},25);});}));
+ io.observe(document.getElementById('refgrid'));
+}).catch(()=>{});
+</script>
 <div class="blick"><div class="wrap"><div class="grid4">
 <div class="tile"><b>ab 6 €</b><span>je Akte im Monat – Rundum-Abo 29 €</span></div>
 <div class="tile hot"><b>1. Woche gratis</b><span>alle Aufträge zu Ihrem ersten Betreuten</span></div>
@@ -123,12 +153,12 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 <h2>So einfach geht's</h2>
 <p class="lead">Keine Termine, keine Fahrten, kein Postweg.</p>
 <div class="steps">
-<div class="step"><h3>Unterlagen schicken</h3><p>Brief mit dem Handy fotografieren, E-Mail an <b>eingang@betreuerentlastung.de</b> weiterleiten oder Kontoauszüge hochladen – mit kurzem Auftrag.</p></div>
+<div class="step"><h3>Unterlagen schicken</h3><p>Brief einscannen – am Scanner oder mit einer Scan-App am Handy –, E-Mail an <b>eingang@betreuerentlastung.de</b> weiterleiten oder Kontoauszüge hochladen – mit kurzem Auftrag.</p></div>
 <div class="step"><h3>Entwurf bekommen</h3><p>Anschreiben in 1, Anträge in 2, Rechnungslegung und Berichte in 3–5 Werktagen – als Word und PDF.</p></div>
 <div class="step"><h3>Prüfen &amp; einreichen</h3><p>Sie prüfen, unterschreiben und reichen ein. Die Zeit, die Sie sparen, gehört Ihren Betreuten.</p></div>
 </div>
 <p style="margin-top:22px"><a class="btn line" href="https://betreuungsbueroschmalkalden-my.sharepoint.com/:f:/g/personal/peter_luft_betreuungen-schmalkalden_de/IgCh8rK7lVswSYBbn_-k3X8KAX5QZIs-4hXcglCJEyxnQwc" target="_blank" rel="noopener">Unterlagen hochladen</a> <a class="btn line" href="ausprobieren.html">Erst mit Testklient üben</a></p>
-<details><summary>Papierakten, Originale und weitere Wege</summary><p>Alte Ordner digitalisiere ich zum Festpreis nach Umfang. Bitte nur Kopien oder Papiere schicken, die Sie im Original nicht mehr brauchen – alles wird nach dem Einscannen sofort datenschutzgerecht vernichtet. <a href="vorlagen.html#originale">Was Sie im Original behalten müssen</a>. Sprachmemos aus dem Hausbesuch gehen über den Upload-Link. Kunden bekommen zum Start einen eigenen, geschützten Ordner je Akte. Posteingang und Fristen überwache ich nicht – nennen Sie die Frist im Auftrag.</p></details>
+<details><summary>Papierakten, Originale und weitere Wege</summary><p>Alte Ordner digitalisiere ich zum Festpreis nach Umfang. Bitte nur Kopien oder Papiere schicken, die Sie im Original nicht mehr brauchen – alles wird nach dem Einscannen sofort datenschutzgerecht vernichtet. <a href="vorlagen.html#originale">Was Sie im Original behalten müssen</a>. Am besten scannen statt fotografieren: Ein Scan als PDF ist gerade, scharf und gut lesbar – das spart Rückfragen. Gute kostenlose Scan-Apps: Adobe Scan, Microsoft Lens bzw. die Scan-Funktion in OneDrive, Google Drive oder der iPhone-Notizen-App. Sprachmemos aus dem Hausbesuch gehen über den Upload-Link. Kunden bekommen zum Start einen eigenen, geschützten Ordner je Akte. Posteingang und Fristen überwache ich nicht – nennen Sie die Frist im Auftrag.</p></details>
 </div></section>
 
 <section id="preise"><div class="wrap">
@@ -216,7 +246,7 @@ n.oninput=pp.oninput=u;u();})();
 <details><summary>Arbeiten Sie auch mit meiner Betreuungssoftware?</summary><p>Wir arbeiten mit den Unterlagen, die Sie uns geben – Kontoauszüge als PDF oder CSV, Bescheide, Vorjahresbericht. Ergebnisse kommen als Word und PDF, die Sie in jede Software übernehmen können.</p></details>
 <details><summary>Wie funktioniert der Energiekosten-Check?</summary><p>Er gehört zu jedem Auftrag dazu und ist für Sie kostenlos: Liegen Strom- oder Gasabrechnungen in den Unterlagen, vergleichen wir die Verträge mit aktuellen Tarifen und schicken Ihnen einen Vorschlag. Ob gewechselt wird, entscheiden Sie als Betreuer; einzelne Akten können Sie ausnehmen. Für die Vermittlung erhalten wir eine Provision vom Versorger – Ihre Betreuten zahlen dafür nichts extra.</p></details>
 <details><summary>Was zählt als Akte?</summary><p>Jede Betreuung, die Sie führen. Im Abo Rundum kostet jede Akte 29 € im Monat, im Abo Basis 14 € mit und 6 € ohne Vermögenssorge. Neue oder beendete Betreuungen passen wir zum nächsten Monat an.</p></details>
-<details><summary>Ich habe noch alles in Papierordnern. Geht das trotzdem?</summary><p>Ja. Neue Post fotografieren Sie einfach mit dem Handy ab. Alte Ordner digitalisieren wir zum Festpreis nach Umfang – abfotografiert oder nach Absprache per Post. Bitte nur Kopien schicken: Papier wird nach dem Digitalisieren sofort datenschutzgerecht vernichtet. Urkunden, Ausweise, Betreuerausweis, Testamente, Vollmachten und Sparbücher behalten Sie im Original. Danach läuft alles digital.</p></details>
+<details><summary>Ich habe noch alles in Papierordnern. Geht das trotzdem?</summary><p>Ja. Neue Post scannen Sie einfach ein – am Scanner oder mit einer kostenlosen Scan-App am Handy. Alte Ordner digitalisieren wir zum Festpreis nach Umfang – abfotografiert oder nach Absprache per Post. Bitte nur Kopien schicken: Papier wird nach dem Digitalisieren sofort datenschutzgerecht vernichtet. Urkunden, Ausweise, Betreuerausweis, Testamente, Vollmachten und Sparbücher behalten Sie im Original. Danach läuft alles digital.</p></details>
 <details><summary>Was bleibt bei mir als Betreuer?</summary><p>Alles, was Sie persönlich tun müssen: der Kontakt zu Ihren Betreuten, Entscheidungen, Unterschrift und Versand. Wir bereiten vor – Sie prüfen und entscheiden. Eine Rechtsberatung findet nicht statt.</p></details>
 <details><summary>Wie schließe ich den Vertrag ab?</summary><p>Online auf der Seite <a href="vertrag.html">Vertrag abschließen</a>: Angaben eintragen, Vertrag mit Auftragsverarbeitung lesen, mit Finger oder Maus unterschreiben. Sie erhalten sofort Ihr PDF, ich bestätige die Annahme mit dem gegengezeichneten Vertrag per E-Mail.</p></details>
 <details><summary>Wer ist für die fertigen Schreiben verantwortlich?</summary><p>Sie. Alles, was ich liefere, ist ein Entwurf. Sie prüfen ihn, unterschreiben und versenden selbst – so wie bei jeder Bürokraft.</p></details>
