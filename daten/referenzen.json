@@ -1,0 +1,17 @@
+{
+  "stand": "2026-12-20",
+  "hinweis": "Zahlen aus der eigenen Betreuungspraxis seit 2025, belegt durch Bescheide und Gerichtsschreiben in den Akten. Anonymisiert, ohne Namen.",
+  "kennzahlen": [
+    {"id": "akten", "wert": 54, "plus": false, "label": "laufende Betreuungen im eigenen Büro"},
+    {"id": "rl", "wert": 32, "plus": false, "label": "Rechnungslegungen erstellt"},
+    {"id": "jb", "wert": 27, "plus": false, "label": "Jahresberichte erstellt"},
+    {"id": "vv", "wert": 23, "plus": false, "label": "Vermögensverzeichnisse und Anfangsberichte"},
+    {"id": "gericht", "wert": 9, "plus": false, "label": "vom Gericht geprüft, anerkannt oder bestätigt"},
+    {"id": "hzp", "wert": 6, "plus": false, "label": "Bewilligungen Hilfe zur Pflege (10 Anträge)"},
+    {"id": "sozial", "wert": 28, "plus": false, "label": "Sozialleistungen bewilligt (Grundsicherung, Bürgergeld, Wohngeld …)"},
+    {"id": "pflege", "wert": 11, "plus": false, "label": "Pflegegrade und Pflegeleistungen bewilligt"},
+    {"id": "rundfunk", "wert": 8, "plus": false, "label": "Befreiungen vom Rundfunkbeitrag"},
+    {"id": "widerspruch", "wert": 3, "plus": false, "label": "Widersprüche erfolgreich (abgeholfen)"},
+    {"id": "fehler", "wert": 2, "plus": false, "label": "Unstimmigkeiten in Gerichtsschreiben aufgedeckt"}
+  ]
+}
