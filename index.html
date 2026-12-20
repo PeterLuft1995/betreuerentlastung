@@ -41,6 +41,7 @@ h2{color:var(--blue-dark);font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .card .ic{font-size:1.6rem;line-height:1;display:inline-flex;width:46px;height:46px;border-radius:12px;background:#eaf1fc;align-items:center;justify-content:center;margin-bottom:10px}
 .card h3{margin:0 0 6px;font-size:1.05rem;color:var(--ink)}.card p{margin:0;font-size:.94rem;color:var(--muted)}
+a.card.link{display:block;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}a.card.link:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(10,77,176,.12);transform:translateY(-2px)}.card .mehr{display:inline-block;margin-top:10px;font-weight:700;color:var(--blue);font-size:.92rem}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
 .step{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line);position:relative}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -146,16 +147,16 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 
 <section id="leistungen"><div class="wrap">
 <h2>Was ich für Sie vorbereite</h2>
-<p class="lead">Die Schreibarbeit, die durch Ihre Pauschale ohnehin abgegolten ist – als Entwurf zum Prüfen und Unterschreiben. Nur was Sie beauftragen.</p>
+<p class="lead">Die Schreibarbeit, die durch Ihre Pauschale ohnehin abgegolten ist – als Entwurf zum Prüfen und Unterschreiben. Nur was Sie beauftragen. <b>Tippen Sie auf eine Leistung</b> für alle Details, ein Muster und Ihre individuellen Einstellungen.</p>
 <div class="grid">
-<div class="card"><div class="ic">📊</div><h3>Rechnungslegung</h3><p>nach § 1865 BGB mit Belegverzeichnis – direkt aus den Kontoauszügen.</p></div>
-<div class="card"><div class="ic">📝</div><h3>Jahresbericht</h3><p>nach § 1863 BGB aus Ihren Stichpunkten und der Akte.</p></div>
-<div class="card"><div class="ic">📋</div><h3>Vermögensverzeichnis</h3><p>und Anfangsbericht bei neuer Betreuung.</p></div>
-<div class="card"><div class="ic">🏛️</div><h3>Anträge</h3><p>Weiterbewilligung, Grundsicherung, Wohngeld, Hilfe zur Pflege, Rundfunkbeitrag.</p></div>
-<div class="card"><div class="ic">✉️</div><h3>Anschreiben</h3><p>an Kasse, Rentenversicherung, Heim, Bank und Ämter – unterschriftsreif.</p></div>
-<div class="card"><div class="ic">💶</div><h3>Vergütungsanträge</h3><p>nach VBVG mit der richtigen Fallpauschale.</p></div>
-<div class="card"><div class="ic">🗂️</div><h3>Stammblatt je Akte</h3><p>alle Kontakte, Kennnummern und Laufzeiten auf einer Seite.</p></div>
-<div class="card"><div class="ic">⚡</div><h3>Energiekosten-Check</h3><p>Strom und Gas Ihrer Betreuten automatisch geprüft – günstigere Tarife zur Entscheidung durch Sie.</p></div>
+<a class="card link" href="leistungen/rechnungslegung.html"><div class="ic">📊</div><h3>Rechnungslegung</h3><p>nach § 1865 BGB mit Belegverzeichnis – direkt aus den Kontoauszügen.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/jahresbericht.html"><div class="ic">📝</div><h3>Jahresbericht</h3><p>nach § 1863 BGB aus Ihren Stichpunkten und der Akte.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/vermoegensverzeichnis.html"><div class="ic">📋</div><h3>Vermögensverzeichnis</h3><p>und Anfangsbericht bei neuer Betreuung.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/antraege.html"><div class="ic">🏛️</div><h3>Anträge</h3><p>Weiterbewilligung, Grundsicherung, Wohngeld, Hilfe zur Pflege, Rundfunkbeitrag.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/anschreiben.html"><div class="ic">✉️</div><h3>Anschreiben</h3><p>an Kasse, Rentenversicherung, Heim, Bank und Ämter – unterschriftsreif.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/verguetungsantraege.html"><div class="ic">💶</div><h3>Vergütungsanträge</h3><p>nach VBVG mit der richtigen Fallpauschale.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/stammblatt.html"><div class="ic">🗂️</div><h3>Stammblatt je Akte</h3><p>alle Kontakte, Kennnummern und Laufzeiten auf einer Seite.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
+<a class="card link" href="leistungen/energiekosten-check.html"><div class="ic">⚡</div><h3>Energiekosten-Check</h3><p>Strom und Gas Ihrer Betreuten automatisch geprüft – günstigere Tarife zur Entscheidung durch Sie.</p><span class="mehr">Details, Muster &amp; Anpassen →</span></a>
 </div>
 </div></section>
 
@@ -345,6 +346,7 @@ document.getElementById('anfrage').addEventListener('submit', async (e) => {
 
 <footer><div class="wrap">© 2026 Betreuerentlastung · Peter Luft · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="vertrag.html">Vertrag abschließen</a> · <a href="ausprobieren.html">Ausprobieren</a> · <a href="vorlagen.html">Gratis-Vorlagen und Tipps</a>
 <div style="margin-top:10px;font-size:.9rem;opacity:.85">Weitere Angebote: <a href="https://vermieterentlastung.de">Vermieterentlastung – Nebenkostenabrechnung für Vermieter</a> · <a href="https://geldhirn.de">Geldhirn – Rechner und Strom-/Gastarife</a> · <a href="https://spiele.geldhirn.de">Spielesammlung – kostenlose Brett-, Karten- und Rätselspiele</a></div></div></footer>
+<script>(function(){try{if(!/[?&]vorgaben=1/.test(location.search))return;var t=localStorage.getItem("be-vorgaben");var f=document.querySelector('#anfrage textarea[name="Nachricht"]');if(t&&f&&!f.value){f.value=t+"\n\n";}}catch(e){}})();</script>
 <script src="js/assistent.js" defer></script>
 </body>
 </html>
