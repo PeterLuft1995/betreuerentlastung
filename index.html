@@ -54,6 +54,7 @@ h2{color:var(--blue-dark);font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
 .pcard .btn{margin-top:auto;text-align:center}
 .ribbon{margin-top:18px;background:linear-gradient(90deg,#fff7ed,#ffedd5);border:1.5px solid #fdba74;border-radius:var(--r);padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .ribbon b{color:var(--orange-dark)}
+.paybox{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}.paybox .pm{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem;font-weight:600}.paybox .pm.hot{border-color:#fdba74;background:#fff7ed}.paybox .pm small{font-weight:400;color:#56657e}.paybox p{margin:10px 0 0;font-size:.9rem}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef4fd;color:var(--blue-dark)}td.p{font-weight:700;color:var(--orange);white-space:nowrap}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:12px}
@@ -183,6 +184,9 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 </div>
 <div class="ribbon"><div><b>Testwoche:</b> In den ersten 7 Tagen nach Vertragsbeginn sind alle Aufträge zu Ihrem ersten Betreuten kostenlos. Ohne Abo-Zwang, einmal je Kunde.</div><a class="btn sm" href="ausprobieren.html">Vorher üben</a></div>
 <p class="note" style="margin-top:12px"><b>Im Abo enthalten:</b> alle laufenden Aufgaben ab Vertragsbeginn, Rechnungslegung und Jahresbericht einmal je Akte und Berichtszeitraum, Nachbesserungen fürs Gericht inklusive. Jede Abo-Akte gehört fest zu einem Betreuten (Name und Geburtsdatum) und kann nicht getauscht werden. Monatlich kündbar; endet eine Akte vor 12 Monaten, werden erledigte Jahresleistungen zum Einzelpreis nachberechnet (gezahlte Beiträge angerechnet). Rückstände aus der Zeit vor Vertragsbeginn berechne ich zum Einzelpreis – mit Festpreis vorab.</p>
+<div class="paybox"><b>Bezahlen, wie es Ihnen passt:</b>
+<span class="pm hot">SEPA-Lastschrift <small>empfohlen</small></span><span class="pm">Jahresvorauszahlung <small>2 % Skonto</small></span><span class="pm">Überweisung</span><span class="pm">PayPal</span><span class="pm">Karte</span>
+<p>Standard ist die Lastschrift: Das Mandat erteilen Sie nach Vertragsabschluss in einer Minute über den Zahlungsdienst Stripe, abgebucht wird frühestens 5 Tage nach der Rechnung. Wer das Abo 12 Monate im Voraus überweist, spart 2 %.</p></div>
 <details><summary>Alle Einzelpreise</summary><table>
 <tr><th>Leistung</th><th>Preis</th></tr>
 <tr><td>Rechnungslegung inkl. Belegverzeichnis (ein Konto)</td><td class="p">129 €</td></tr>
@@ -258,6 +262,7 @@ n.oninput=pp.oninput=u;u();})();
 <details><summary>Wer ist für die fertigen Schreiben verantwortlich?</summary><p>Sie. Alles, was ich liefere, ist ein Entwurf. Sie prüfen ihn, unterschreiben und versenden selbst – so wie bei jeder Bürokraft.</p></details>
 <details><summary>Überwachen Sie meinen Posteingang und meine Fristen?</summary><p>Nein. Ich erledige, was Sie konkret beauftragen. Posteingang und Fristen behalten Sie selbst im Blick – nennen Sie im Auftrag einfach die Frist, dann richte ich mich danach.</p></details>
 <details><summary>Kann ich das vorher ausprobieren?</summary><p>Ja, zweimal: Ohne Vertrag und ohne echte Daten üben Sie den ganzen Ablauf <a href="ausprobieren.html">mit unserem Testklienten Max Mustermann</a> – Übungsunterlagen, Übungsauftrag, Ergebnis-Beispiel. Nach Vertragsabschluss ist dann die erste Woche für Ihren ersten Betreuten kostenlos: Alle Aufträge zu dieser Akte, die in den ersten 7 Tagen eingehen, berechne ich nicht.</p></details>
+<details><summary>Wie bezahle ich?</summary><p>Am einfachsten per SEPA-Lastschrift: Nach dem Vertragsabschluss bekommen Sie einen Link, über den Sie das Mandat beim Zahlungsdienst Stripe erteilen. Abgebucht wird frühestens 5 Tage nach Zugang der Rechnung. Alternativ zahlen Sie die Abo-Beiträge für 12 Monate im Voraus per Überweisung und sparen 2 % – oder Sie zahlen jede Rechnung innerhalb von 14 Tagen per Überweisung, PayPal oder Karte. Die Zahlungsweise können Sie jederzeit zum nächsten Monat ändern.</p></details>
 <details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Sie können jederzeit einzelne Akten beauftragen. Wer den Papierkram komplett abgeben will, nimmt das Abo: monatlich kündbar. Wer innerhalb der ersten 12 Monate kündigt, zahlt schon erledigte Rechnungslegungen und Berichte zum Einzelpreis nach – die gezahlten Abo-Beiträge werden angerechnet.</p></details>
 </div></section>
 
