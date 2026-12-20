@@ -81,6 +81,7 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 .ref{background:var(--bg);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
 .ref b{display:block;font-size:2.1rem;line-height:1.1;color:var(--orange);font-variant-numeric:tabular-nums}
 .ref span{font-size:.9rem;color:var(--ink)}
+.refchart{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.refchart h3{margin:0 0 6px;font-size:1rem}.refchart svg{width:100%;height:auto;display:block}.refchart .bar{fill:var(--orange);transform-origin:center bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*60ms)}.refchart.go .bar{transform:scaleY(1)}.refchart .bv{font-size:11px;fill:var(--ink);font-weight:700}.refchart .bm{font-size:12px;fill:#56657e}.refchart small{color:#56657e;font-size:.78rem}
 .refrow{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
 .reel{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:460px}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
@@ -110,20 +111,25 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 
 
 <section class="refs" id="referenzen"><div class="wrap">
-<div class="head"><div><div class="kicker" style="color:var(--orange)">Referenzen aus der eigenen Praxis</div><h2>Echte Akten, echte Ergebnisse</h2></div><div class="stand">Stand: <span id="ref-stand">20.12.2026</span> · wird laufend aktualisiert</div></div>
+<div class="head"><div><div class="kicker" style="color:var(--orange)">Referenzen aus der eigenen Praxis</div><h2>So viel Schreibkram haben wir schon erledigt</h2></div><div class="stand">Stand: <span id="ref-stand">20.12.2026</span> · wird laufend aktualisiert</div></div>
 <div class="refrow">
-<div><div class="refgrid" id="refgrid"><div class="ref"><b data-id="rl">32</b><span>Rechnungslegungen erstellt</span></div><div class="ref"><b data-id="jb">27</b><span>Jahresberichte erstellt</span></div><div class="ref"><b data-id="vv">23</b><span>Vermögensverzeichnisse und Anfangsberichte</span></div><div class="ref"><b data-id="gericht">9</b><span>vom Gericht geprüft, anerkannt oder bestätigt</span></div><div class="ref"><b data-id="hzp">6</b><span>Bewilligungen Hilfe zur Pflege (10 Anträge)</span></div><div class="ref"><b data-id="sozial">28</b><span>Sozialleistungen bewilligt (Grundsicherung, Bürgergeld, Wohngeld …)</span></div><div class="ref"><b data-id="pflege">11</b><span>Pflegegrade und Pflegeleistungen bewilligt</span></div><div class="ref"><b data-id="widerspruch">3</b><span>Widersprüche erfolgreich (abgeholfen)</span></div></div>
-<p class="note" style="margin-top:12px" id="ref-hinweis">Zahlen aus der eigenen Betreuungspraxis seit 2025, belegt durch Bescheide und Gerichtsschreiben in den Akten. Anonymisiert, ohne Namen. Dazu: 2 Unstimmigkeiten in Gerichtsschreiben aufgedeckt und geklärt.</p></div>
+<div><div class="refgrid" id="refgrid"></div>
+<div class="refchart" id="refchart"></div>
+<p class="note" style="margin-top:12px" id="ref-hinweis">Zahlen aus der eigenen Betreuungspraxis, anonymisiert und ohne Namen.</p></div>
 <div class="reel"><video controls preload="metadata" playsinline poster="video/referenzen-reel-poster.jpg"><source src="video/referenzen-reel.mp4" type="video/mp4"></video></div>
 </div>
 </div></section>
 <script>
 fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- const m={}; d.kennzahlen.forEach(k=>m[k.id]=k);
- document.querySelectorAll('#refgrid b[data-id]').forEach(b=>{const k=m[b.dataset.id]; if(k){b.textContent=k.wert+(k.plus?'+':''); b.nextElementSibling.textContent=k.label;}});
+ const fmt=z=>z.toLocaleString('de-DE');
+ document.getElementById('refgrid').innerHTML=d.kennzahlen.map(k=>`<div class="ref"><b data-z="${k.wert}" data-p="${k.plus?'+':''}">${fmt(k.wert)}${k.plus?'+':''}</b><span>${k.label}</span></div>`).join('');
  const st=d.stand.split('-'); document.getElementById('ref-stand').textContent=st[2]+'.'+st[1]+'.'+st[0];
- const f=m.fehler; document.getElementById('ref-hinweis').textContent=d.hinweis+(f?' Dazu: '+f.wert+' Unstimmigkeiten in Gerichtsschreiben aufgedeckt und geklärt.':'');
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return; io.disconnect(); document.querySelectorAll('#refgrid b').forEach(b=>{const z=parseInt(b.textContent);let i=0;const t=setInterval(()=>{i++;b.textContent=Math.round(z*i/30);if(i>=30)clearInterval(t);},25);});}));
+ document.getElementById('ref-hinweis').textContent=d.hinweis;
+ const c=d.chart; if(c){ const W=640,H=170,mx=Math.max(...c.werte),bw=W/c.werte.length;
+  let g=`<svg viewBox="0 0 ${W} ${H+40}" role="img" aria-label="${c.titel}">`;
+  c.werte.forEach((v,i)=>{const h=Math.round(v/mx*(H-30)),x=i*bw+6,y=H-h; g+=`<rect class="bar" x="${x}" y="${y}" width="${bw-12}" height="${h}" rx="5" style="--i:${i}"><title>${c.monate[i]}: ${fmt(v)} Seiten</title></rect><text x="${x+(bw-12)/2}" y="${y-6}" text-anchor="middle" class="bv">${v>=1000?(v/1000).toLocaleString('de-DE',{maximumFractionDigits:1})+'k':v}</text><text x="${x+(bw-12)/2}" y="${H+20}" text-anchor="middle" class="bm">${c.monate[i]}</text>`;});
+  document.getElementById('refchart').innerHTML=`<h3>${c.titel}</h3>${g}</svg><small>${c.fussnote||''}</small>`; }
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return; io.disconnect(); document.getElementById('refchart').classList.add('go'); document.querySelectorAll('#refgrid b').forEach(b=>{const z=+b.dataset.z,p=b.dataset.p;let i=0;const t=setInterval(()=>{i++;b.textContent=fmt(Math.round(z*i/30))+p;if(i>=30)clearInterval(t);},30);});}),{threshold:.2});
  io.observe(document.getElementById('refgrid'));
 }).catch(()=>{});
 </script>
