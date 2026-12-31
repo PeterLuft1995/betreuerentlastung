@@ -78,7 +78,7 @@ form{display:grid;gap:12px}input,textarea,select{width:100%;padding:12px;border-
 footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{color:#cfd8e6}
 .note{font-size:.86rem;color:var(--muted)}
 @media(max-width:900px){.hero .wrap,.trustgrid,.contact .wrap,.calc{grid-template-columns:1fr}.blick .grid4,.grid{grid-template-columns:1fr 1fr}.grid3,.steps,.prices{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero h1{font-size:2rem}.blick{margin-top:20px}}
-@media(max-width:520px){.blick .grid4,.grid,.grid2{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+@media(max-width:700px){details{padding:14px 12px;overflow-x:auto}.laufzeit{padding:14px 10px}table,.laufzeit table,.cmp{font-size:.8rem;hyphens:auto;overflow-wrap:break-word}.laufzeit td:first-child,.laufzeit th:first-child{white-space:nowrap}.cmp{table-layout:fixed}.cmp th:first-child{width:37%}.cmp th{font-size:.74rem}th,td,.laufzeit td,.laufzeit th,.cmp th,.cmp td{padding:7px 5px}}@media(max-width:520px){.blick .grid4,.grid,.grid2{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
 .refs{background:#fff;padding:34px 0 30px;border-bottom:1px solid var(--line)}
 .refs .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .refs h2{margin:0;font-size:1.55rem}.refs .stand{font-size:.85rem;color:var(--muted)}
@@ -90,7 +90,7 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 .refrow{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
 .reel{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:460px}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:900px){.refgrid{grid-template-columns:1fr 1fr}.refrow{grid-template-columns:1fr}.reel{max-width:300px;margin:0 auto}}
+@media(max-width:900px){.refgrid{grid-template-columns:1fr 1fr}.refrow{grid-template-columns:1fr}.reel{max-width:300px;margin:0 auto}}@media(max-width:520px){.ref b{font-size:1.65rem;white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="/frisch.css?v=2">
 <script src="/frisch.js" defer></script>
@@ -99,7 +99,7 @@ footer{background:#041f4d;color:#cfd8e6;padding:26px 0;font-size:.9rem}footer a{
 <body>
 <div id="vorschau-banner" role="note" style="position:sticky;top:0;z-index:40;background:#14161c;color:#f1f1f1;padding:8px 14px;text-align:center;font-size:.9rem;line-height:1.35"><strong style="color:#facc15;font-size:1.02rem">Seite im Aufbau.</strong> Testbetrieb, alle Angaben und Preise unter Vorbehalt.</div><style>header{top:var(--bh,0px)!important}</style><script>(function(){var b=document.getElementById("vorschau-banner");function s(){document.documentElement.style.setProperty("--bh",b.offsetHeight+"px")}s();addEventListener("resize",s)})()</script>
 <header><div class="wrap">
-<a class="logo" href="#">betreuer<span>entlastung</span>.de</a>
+<a class="logo" href="index.html">betreuer<span>entlastung</span>.de</a>
 <nav><a href="#referenzen">Referenzen</a><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="ausprobieren.html">Ausprobieren</a><a href="vorlagen.html">Gratis-Vorlagen</a><a href="#fragen">Fragen</a><a class="btn sm" href="#kontakt">Kontakt</a></nav>
 </div></header>
 
@@ -172,7 +172,7 @@ fetch('daten/referenzen.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 <div class="step"><h3>Entwurf bekommen</h3><p>Anschreiben in 1, Anträge in 2, Rechnungslegung und Berichte in 3–5 Werktagen – als Word und PDF. Fehlt etwas, bekommen Sie sofort eine Fehlliste und die fertigen Anforderungsschreiben an Heim, Kasse oder Bank – mit Kundennummer, Datum und Betreff.</p></div>
 <div class="step"><h3>Prüfen &amp; einreichen</h3><p>Sie prüfen, unterschreiben und reichen ein – Ihre Unterschrift setzen wir auf Wunsch gleich ein, oder Sie unterschreiben digital. Die Zeit, die Sie sparen, gehört Ihren Betreuten.</p></div>
 </div>
-<p style="margin-top:22px"><a class="btn line" href="https://betreuungsbueroschmalkalden-my.sharepoint.com/:f:/g/personal/peter_luft_betreuungen-schmalkalden_de/IgCh8rK7lVswSYBbn_-k3X8KAX5QZIs-4hXcglCJEyxnQwc" target="_blank" rel="noopener">Unterlagen hochladen</a> <a class="btn line" href="ausprobieren.html">Erst mit Testklient üben</a></p>
+<p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn line" href="https://betreuungsbueroschmalkalden-my.sharepoint.com/:f:/g/personal/peter_luft_betreuungen-schmalkalden_de/IgCh8rK7lVswSYBbn_-k3X8KAX5QZIs-4hXcglCJEyxnQwc" target="_blank" rel="noopener">Unterlagen hochladen</a> <a class="btn line" href="ausprobieren.html">Erst mit Testklient üben</a></p>
 <details><summary>Papierakten, Originale und weitere Wege</summary><p>Alte Ordner digitalisiere ich zum Festpreis nach Umfang. Bitte nur Kopien oder Papiere schicken, die Sie im Original nicht mehr brauchen – alles wird nach dem Einscannen sofort datenschutzgerecht vernichtet. <a href="vorlagen.html#originale">Was Sie im Original behalten müssen</a>. Am besten scannen statt fotografieren: Ein Scan als PDF ist gerade, scharf und gut lesbar – das spart Rückfragen. Gute kostenlose Scan-Apps: Adobe Scan, Microsoft Lens bzw. die Scan-Funktion in OneDrive, Google Drive oder der iPhone-Notizen-App. Sprachmemos aus dem Hausbesuch gehen über den Upload-Link. Kunden bekommen zum Start einen eigenen, geschützten Ordner je Akte. Posteingang und Fristen überwache ich nicht – nennen Sie die Frist im Auftrag.</p></details>
 </div></section>
 
@@ -302,12 +302,12 @@ document.querySelectorAll('.stufen button').forEach(b=>b.onclick=()=>{document.q
 <input type="hidden" name="subject" value="Neue Anfrage über betreuerentlastung.de">
 <input type="hidden" name="from_name" value="Betreuerentlastung Website">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<input name="Name" placeholder="Ihr Name" required>
-<input name="email" type="email" placeholder="Ihre E-Mail-Adresse" required>
-<input name="Telefon" placeholder="Telefon (optional)">
-<select name="Leistung"><option>Rechnungslegung</option><option>Vermögensverzeichnis</option><option>Jahresbericht</option><option>Antrag (Grundsicherung, Wohngeld, Pflege …)</option><option>Abo Rundum (komplettes Backoffice)</option><option>Abo Basis</option><option>Einzelauftrag</option><option>Sonstiges</option></select>
-<input name="Anzahl Akten" type="number" min="1" placeholder="Wie viele Akten ungefähr? (optional)">
-<textarea name="Nachricht" rows="4" placeholder="Was brauchen Sie, bis wann? Bitte noch keine Namen oder Daten von Betreuten eintragen."></textarea>
+<input name="Name" aria-label="Ihr Name" placeholder="Ihr Name" required>
+<input name="email" aria-label="Ihre E-Mail-Adresse" type="email" placeholder="Ihre E-Mail-Adresse" required>
+<input name="Telefon" aria-label="Telefon" placeholder="Telefon (optional)">
+<select name="Leistung" aria-label="Leistung"><option>Rechnungslegung</option><option>Vermögensverzeichnis</option><option>Jahresbericht</option><option>Antrag (Grundsicherung, Wohngeld, Pflege …)</option><option>Abo Rundum (komplettes Backoffice)</option><option>Abo Basis</option><option>Einzelauftrag</option><option>Sonstiges</option></select>
+<input name="Anzahl Akten" aria-label="Anzahl der Akten" type="number" min="1" placeholder="Wie viele Akten ungefähr? (optional)">
+<textarea name="Nachricht" aria-label="Ihre Nachricht" rows="4" placeholder="Was brauchen Sie, bis wann? Bitte noch keine Namen oder Daten von Betreuten eintragen."></textarea>
 <label style="font-size:.9rem;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:4px"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (<a style="color:#fdba74" href="datenschutz.html">Datenschutz</a>).</span></label>
 <button class="btn" type="submit">Anfrage senden</button>
 <p id="anfrage-status" role="status" style="margin:0;font-weight:600"></p>

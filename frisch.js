@@ -6,7 +6,7 @@ function start(){
  if(ruhig)return;H.classList.add("fr-js");
  var h=d.querySelector("h1");
  if(h&&!h.querySelector(".fr-w")){var n=0;(function geh(k){[].slice.call(k.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.data.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}var s=d.createElement("span");s.className="fr-w";s.style.setProperty("--i",Math.min(n++,14));s.textContent=w;f.append(s)});k.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=="BR")geh(c)})})(h);setTimeout(function(){h.querySelectorAll('.fr-w').forEach(function(s){s.replaceWith(s.textContent)});h.normalize()},2600)}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.classList.add("fr-da");setTimeout(function(){t.classList.remove("fr-ein","fr-da","fr-li","fr-re","fr-gr");if(t.dataset.fh)t.classList.add("fr-hub")},1700)})},{rootMargin:"0px 0px -7% 0px"});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.classList.add("fr-da");setTimeout(function(){t.classList.remove("fr-ein","fr-da","fr-li","fr-re","fr-gr");if(t.dataset.fh)t.classList.add("fr-hub")},1700)})},{rootMargin:"99999px 0px 14% 0px"});
  var KARTEN=".card,.price,.step,.tile,.pcard,.topic-card,.value-card,.calc-card,.rcard,.gn-story,.ref";
  var REST="section h2,section .lead,.section-head p,.extras,.calc,.cmp-wrap,.trustgrid>*,.about,.ribbon,.faq>div,.faq-item,.mrab,.gn-energy-box,.quiz-widget,.refchart,.reel";
  function rein(w){var zahl=new Map();
