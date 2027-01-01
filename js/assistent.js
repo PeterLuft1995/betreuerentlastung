@@ -3,7 +3,7 @@
 "use strict";
 if (window.__beAssistent) return; window.__beAssistent = true;
 const API = "https://be-assistent.peter-luft.workers.dev/api/assist";
-const CFG = {farbe:"#0a4db0", akzent:"#fdba74", titel:"Fragen zu Betreuerentlastung?",
+const CFG = {farbe:"#0e4a3a", akzent:"#f2d9a2", titel:"Fragen zu Betreuerentlastung?",
   hallo:"Hallo! Ich bin der KI-Assistent von Betreuerentlastung. Fragen Sie mich zu Leistungen, Preisen, Ablauf, Testwoche und Datenschutz. Bitte keine Namen oder Daten Ihrer Betreuten eingeben.",
   fragen:["Was kostet eine Rechnungslegung?","Wie kann ich das testen?","Wie läuft ein Auftrag ab?","Wie ist das mit dem Datenschutz?"], ds:(location.pathname.includes("/leistungen/")?"../":"")+"datenschutz.html#ki-assistent"};
 const css = `
