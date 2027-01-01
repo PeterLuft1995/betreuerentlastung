@@ -12,7 +12,7 @@ var L={
  vg:{n:"Vergütungsantrag",p:19,m:1}
 };
 var REIHE=["rl","jb","vv","an","br","vg"];
-var ABO={1:25,2:32};
+var ABO={1:25,2:32},BASIS_VS={1:12,2:15},BASIS_OHNE={1:5,2:6};
 var css=document.createElement("style");
 css.textContent=
 "@media(min-width:1081px){.sz .hg{grid-template-columns:236px minmax(0,1fr) 300px!important}}"+
@@ -57,7 +57,11 @@ function mal(){
  if(paket)h+='<div class="z r"><span>Paketpreis RL + Jahresbericht</span><span>− '+eur(paket)+'</span></div>';
  h+='<div class="z s"><span>Ihr Angebot je Betreutem</span><span>'+eur(summe-paket)+'</span></div>';
  h+='<div class="abo">Oder im <b>Abo Rundum</b>: ab <b>'+monText+'</b> für <b>'+eur(aboSumme)+'</b> je Akte ('+eur(je)+' im Monat, Stufe '+st+')'+
-   '<small>'+(mon===12?'Bei 12 Monaten ist alles enthalten.':'Damit ist Ihre Auswahl freigeschaltet.')+'</small></div>';
+   '<small>'+(mon===12?'Bei 12 Monaten ist alles enthalten. Die Rechnungslegung gibt es im Abo nur mit 12 Monaten.':'Damit ist Ihre Auswahl freigeschaltet.')+'</small></div>';
+ var nurBasis=g.every(function(k){return k==="rl"||k==="jb"||k==="vg"});
+ if(nurBasis){var mitVS=g.indexOf("rl")>-1,bj=(mitVS?BASIS_VS:BASIS_OHNE)[st];
+  h+='<div class="abo">Am günstigsten im <b>Abo Basis</b> '+(mitVS?'mit':'ohne')+' Vermögenssorge: <b>'+eur(bj*12)+'</b> im Jahr je Akte ('+eur(bj)+' im Monat, 12 Monate)'+
+   '<small>Enthält '+(mitVS?'Rechnungslegung, ':'')+'Jahresbericht und alle Vergütungsanträge – Laufzeit immer 12 Monate.</small></div>'}
  h+='<p class="k">Unverbindlich, Endpreise (§ 19 UStG), unter Vorbehalt. Jedes weitere Konto bei der Rechnungslegung + 15 €.</p>';
  h+='<a href="#kontakt" class="ang-los">Dieses Angebot anfragen</a>';
  box.innerHTML=h;box.hidden=false;
